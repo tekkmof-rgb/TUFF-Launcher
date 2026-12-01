@@ -8,6 +8,7 @@
 #ifdef Q_OS_WIN
 #include <windows.h>
 #include <pdh.h>
+#include <pdhmsg.h>
 #endif
 class SystemInfo final:public QObject{
  Q_OBJECT
