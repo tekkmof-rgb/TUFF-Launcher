@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import QtQuick.Window
+import QtWebEngine
 
 ApplicationWindow {
     id: root
@@ -10,12 +11,14 @@ ApplicationWindow {
     minimumWidth: 1120
     minimumHeight: 760
     visible: true
-    title: "TUFF Launcher 0.3.0"
+    title: "TUFF Launcher 0.4.0"
     color: "#080711"
 
     property string page: "home"
     property bool english: false
     property bool islandExpanded: false
+    property string weatherCity: ""
+    property string weatherUrl: ""
     property color violet: "#9b35ff"
     property color violetLight: "#c38aff"
     property color muted: "#a69bbd"
@@ -159,7 +162,7 @@ ApplicationWindow {
                 RowLayout {
                     Layout.fillWidth: true
                     AccentButton { text: english ? "EN" : "RU"; quiet: true; Layout.preferredWidth: 58; onClicked: english = !english }
-                    Text { text: "v0.3.0"; color: "#82748f"; font.pixelSize: 10 }
+                    Text { text: "v0.4.0"; color: "#82748f"; font.pixelSize: 10 }
                     Item { Layout.fillWidth: true }
                     AccentButton { text: "⚙"; quiet: true; Layout.preferredWidth: 43; onClicked: go("settings") }
                 }
@@ -299,22 +302,42 @@ AccentButton { Layout.fillWidth: true; Layout.preferredHeight: 70; text: "Discor
                     }
                 }
                 Item {
-                    ColumnLayout { anchors.fill: parent; spacing: 14
-                        GlassCard { Layout.fillWidth: true; Layout.preferredHeight: 220
-                            Column { anchors.centerIn: parent; spacing: 12; Text { anchors.horizontalCenter: parent.horizontalCenter; text: "♫"; color: "#c37aff"; font.pixelSize: 42 }
-Text { anchors.horizontalCenter: parent.horizontalCenter; text: tr("Yandex Music", "Yandex Music"); color: "white"; font.pixelSize: 24; font.bold: true }
-Text { anchors.horizontalCenter: parent.horizontalCenter; text: tr("Встроенный плеер, библиотека и управление воспроизведением.", "Embedded player, library and playback controls."); color: muted; font.pixelSize: 12 } }
+                    ColumnLayout { anchors.fill: parent; spacing: 12
+                        GlassCard { Layout.fillWidth: true; Layout.preferredHeight: 72
+                            RowLayout { anchors.fill: parent; anchors.margins: 18
+                                Column { spacing: 4
+                                    Text { text: "YANDEX MUSIC"; color: "#c48aff"; font.pixelSize: 10; font.bold: true; font.letterSpacing: 2 }
+                                    Text { text: tr("Встроенный музыкальный сервис", "Embedded music service"); color: "white"; font.pixelSize: 17; font.bold: true }
+                                }
+                                Item { Layout.fillWidth: true }
+                                AccentButton { text: tr("Перезагрузить", "Reload"); onClicked: musicView.reload() }
+                            }
                         }
-                        Text { text: tr("Подключение сервиса будет реализовано через встроенный web-компонент, без открытия внешнего браузера.", "The service will be integrated through an embedded web component, without opening an external browser."); color: "#b7a9c8"; font.pixelSize: 12; wrapMode: Text.WordWrap }
+                        GlassCard { Layout.fillWidth: true; Layout.fillHeight: true; clip: true
+                            WebEngineView { id: musicView; anchors.fill: parent; url: "https://music.yandex.ru/" }
+                        }
                     }
                 }
                 Item {
-                    ColumnLayout { anchors.fill: parent; spacing: 14
-                        GlassCard { Layout.fillWidth: true; Layout.preferredHeight: 180
-                            Column { anchors.centerIn: parent; spacing: 10; Text { anchors.horizontalCenter: parent.horizontalCenter; text: "☁"; color: "#c37aff"; font.pixelSize: 42 }
-Text { anchors.horizontalCenter: parent.horizontalCenter; text: tr("Погода и прогноз", "Weather & forecast"); color: "white"; font.pixelSize: 23; font.bold: true }
-Text { anchors.horizontalCenter: parent.horizontalCenter; text: tr("Выбери город — TUFF сможет показывать текущие условия и прогноз.", "Choose a city for current conditions and forecast."); color: muted; font.pixelSize: 12 } }
+                    ColumnLayout { anchors.fill: parent; spacing: 12
+                        GlassCard { Layout.fillWidth: true; Layout.preferredHeight: 112
+                            ColumnLayout { anchors.fill: parent; anchors.margins: 18; spacing: 9
+                                Text { text: tr("ПОИСК ПО ГОРОДУ", "SEARCH BY CITY"); color: "#c48aff"; font.pixelSize: 10; font.bold: true; font.letterSpacing: 2 }
+                                RowLayout { Layout.fillWidth: true
+                                    TextField { id: cityField; Layout.fillWidth: true; placeholderText: tr("Например: Berlin, Москва, Казань", "For example: Berlin, Moscow"); color: "white"; placeholderTextColor: "#897b99"; selectByMouse: true
+                                        background: Rectangle { radius: 12; color: "#21172e"; border.color: cityField.activeFocus ? "#a45bff" : "#49305f" }
+                                        onAccepted: weatherButton.clicked()
+                                    }
+                                    AccentButton { id: weatherButton; text: tr("Найти", "Search"); Layout.preferredWidth: 110; onClicked: { if (cityField.text.trim().length > 0) { weatherCity = cityField.text.trim(); weatherUrl = "https://www.google.com/search?q=" + encodeURIComponent("weather " + weatherCity); weatherView.url = weatherUrl } } }
+                                }
+                            }
                         }
+                        GlassCard { Layout.fillWidth: true; Layout.fillHeight: true; clip: true
+                            WebEngineView { id: weatherView; anchors.fill: parent; url: weatherUrl !== "" ? weatherUrl : "about:blank" }
+                            Text { anchors.centerIn: parent; visible: weatherUrl === ""; text: tr("Введи город выше — здесь откроется прогноз", "Enter a city above to view its forecast"); color: "#b7a9c8"; font.pixelSize: 14 }
+                        }
+                    }
+                }
                     }
                 }
                 Item {
