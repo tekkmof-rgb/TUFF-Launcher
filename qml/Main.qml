@@ -250,7 +250,9 @@ ApplicationWindow {
                                 Layout.fillWidth: true; Layout.preferredHeight: 205
                                 Column {
                                     anchors.fill: parent; anchors.margins: 18; spacing: 10
-                                    RowLayout { Text { text: "♫"; color: "#c37aff"; font.pixelSize: 23 } Text { text: tr("Музыка", "Music"); color: "white"; font.pixelSize: 16; font.bold: true }; Item { Layout.fillWidth: true }; Text { text: "YANDEX MUSIC"; color: "#a989c2"; font.pixelSize: 8 } }
+                                    RowLayout { Text { text: "♫"; color: "#c37aff"; font.pixelSize: 23 } Text { text: tr("Музыка", "Music"); color: "white"; font.pixelSize: 16; font.bold: true }
+Item { Layout.fillWidth: true }
+Text { text: "YANDEX MUSIC"; color: "#a989c2"; font.pixelSize: 8 } }
                                     Text { text: tr("Твой музыкальный центр", "Your music center"); color: "#e9def5"; font.pixelSize: 17; font.bold: true }
                                     Text { text: tr("Воспроизведение будет встроено в TUFF. Внешний браузер не используется.", "Playback will be embedded in TUFF. No external browser."); color: "#a99bb5"; font.pixelSize: 11; wrapMode: Text.WordWrap }
                                     AccentButton { text: tr("Открыть музыку", "Open music"); width: 150; height: 35; onClicked: go("music") }
@@ -260,7 +262,9 @@ ApplicationWindow {
                                 Layout.fillWidth: true; Layout.preferredHeight: 192
                                 Column {
                                     anchors.fill: parent; anchors.margins: 18; spacing: 9
-                                    RowLayout { Text { text: "☁"; color: "#c37aff"; font.pixelSize: 23 } Text { text: tr("Погода", "Weather"); color: "white"; font.pixelSize: 16; font.bold: true }; Item { Layout.fillWidth: true }; Text { text: tr("ПРОГНОЗ", "FORECAST"); color: "#a989c2"; font.pixelSize: 8 } }
+                                    RowLayout { Text { text: "☁"; color: "#c37aff"; font.pixelSize: 23 } Text { text: tr("Погода", "Weather"); color: "white"; font.pixelSize: 16; font.bold: true }
+Item { Layout.fillWidth: true }
+Text { text: tr("ПРОГНОЗ", "FORECAST"); color: "#a989c2"; font.pixelSize: 8 } }
                                     Text { text: tr("Добавь город для прогноза", "Add a city for forecast"); color: "#e9def5"; font.pixelSize: 16; font.bold: true }
                                     Text { text: tr("Реальная погода и эффекты интерфейса будут зависеть от выбранного города.", "Live weather and interface effects will use your selected city."); color: "#a99bb5"; font.pixelSize: 11; wrapMode: Text.WordWrap }
                                     AccentButton { text: tr("Настроить погоду", "Set up weather"); width: 160; height: 35; onClicked: go("weather") }
@@ -270,7 +274,9 @@ ApplicationWindow {
                                 Layout.fillWidth: true; Layout.preferredHeight: 192
                                 Column {
                                     anchors.fill: parent; anchors.margins: 18; spacing: 9
-                                    RowLayout { Text { text: "⌖"; color: "#ff6da9"; font.pixelSize: 23 } Text { text: tr("Яндекс Карты", "Yandex Maps"); color: "white"; font.pixelSize: 16; font.bold: true }; Item { Layout.fillWidth: true }; Text { text: tr("МАРШРУТЫ", "ROUTES"); color: "#a989c2"; font.pixelSize: 8 } }
+                                    RowLayout { Text { text: "⌖"; color: "#ff6da9"; font.pixelSize: 23 } Text { text: tr("Яндекс Карты", "Yandex Maps"); color: "white"; font.pixelSize: 16; font.bold: true }
+Item { Layout.fillWidth: true }
+Text { text: tr("МАРШРУТЫ", "ROUTES"); color: "#a989c2"; font.pixelSize: 8 } }
                                     Text { text: tr("Планируй поездки внутри TUFF", "Plan trips inside TUFF"); color: "#e9def5"; font.pixelSize: 16; font.bold: true }
                                     Text { text: tr("Поиск адреса, карта и построение маршрута будут отображаться в окне приложения.", "Address search, map and route planning will stay inside the app."); color: "#a99bb5"; font.pixelSize: 11; wrapMode: Text.WordWrap }
                                     AccentButton { text: tr("Открыть карты", "Open maps"); width: 145; height: 35; onClicked: go("maps") }
@@ -284,15 +290,20 @@ ApplicationWindow {
                     ColumnLayout {
                         anchors.fill: parent; spacing: 14
                         GlassCard { Layout.fillWidth: true; Layout.preferredHeight: 150
-                            Column { anchors.centerIn: parent; spacing: 10; Text { anchors.horizontalCenter: parent.horizontalCenter; text: "♧"; color: "#c37aff"; font.pixelSize: 36 }; Text { anchors.horizontalCenter: parent.horizontalCenter; text: tr("Игровой центр", "Game center"); color: "white"; font.pixelSize: 24; font.bold: true }; Text { anchors.horizontalCenter: parent.horizontalCenter; text: tr("Библиотека и автоопределение игр — следующий этап интеграции.", "Game library and auto-detection are next integration steps."); color: muted; font.pixelSize: 12 } }
+                            Column { anchors.centerIn: parent; spacing: 10; Text { anchors.horizontalCenter: parent.horizontalCenter; text: "♧"; color: "#c37aff"; font.pixelSize: 36 }
+Text { anchors.horizontalCenter: parent.horizontalCenter; text: tr("Игровой центр", "Game center"); color: "white"; font.pixelSize: 24; font.bold: true }
+Text { anchors.horizontalCenter: parent.horizontalCenter; text: tr("Библиотека и автоопределение игр — следующий этап интеграции.", "Game library and auto-detection are next integration steps."); color: muted; font.pixelSize: 12 } }
                         }
-                        RowLayout { Layout.fillWidth: true; AccentButton { Layout.fillWidth: true; Layout.preferredHeight: 70; text: "Steam"; onClicked: systemInfo.launchSteam() }; AccentButton { Layout.fillWidth: true; Layout.preferredHeight: 70; text: "Discord"; onClicked: systemInfo.launchDiscord() } }
+                        RowLayout { Layout.fillWidth: true; AccentButton { Layout.fillWidth: true; Layout.preferredHeight: 70; text: "Steam"; onClicked: systemInfo.launchSteam() }
+AccentButton { Layout.fillWidth: true; Layout.preferredHeight: 70; text: "Discord"; onClicked: systemInfo.launchDiscord() } }
                     }
                 }
                 Item {
                     ColumnLayout { anchors.fill: parent; spacing: 14
                         GlassCard { Layout.fillWidth: true; Layout.preferredHeight: 220
-                            Column { anchors.centerIn: parent; spacing: 12; Text { anchors.horizontalCenter: parent.horizontalCenter; text: "♫"; color: "#c37aff"; font.pixelSize: 42 }; Text { anchors.horizontalCenter: parent.horizontalCenter; text: tr("Yandex Music", "Yandex Music"); color: "white"; font.pixelSize: 24; font.bold: true }; Text { anchors.horizontalCenter: parent.horizontalCenter; text: tr("Встроенный плеер, библиотека и управление воспроизведением.", "Embedded player, library and playback controls."); color: muted; font.pixelSize: 12 } }
+                            Column { anchors.centerIn: parent; spacing: 12; Text { anchors.horizontalCenter: parent.horizontalCenter; text: "♫"; color: "#c37aff"; font.pixelSize: 42 }
+Text { anchors.horizontalCenter: parent.horizontalCenter; text: tr("Yandex Music", "Yandex Music"); color: "white"; font.pixelSize: 24; font.bold: true }
+Text { anchors.horizontalCenter: parent.horizontalCenter; text: tr("Встроенный плеер, библиотека и управление воспроизведением.", "Embedded player, library and playback controls."); color: muted; font.pixelSize: 12 } }
                         }
                         Text { text: tr("Подключение сервиса будет реализовано через встроенный web-компонент, без открытия внешнего браузера.", "The service will be integrated through an embedded web component, without opening an external browser."); color: "#b7a9c8"; font.pixelSize: 12; wrapMode: Text.WordWrap }
                     }
@@ -300,14 +311,18 @@ ApplicationWindow {
                 Item {
                     ColumnLayout { anchors.fill: parent; spacing: 14
                         GlassCard { Layout.fillWidth: true; Layout.preferredHeight: 180
-                            Column { anchors.centerIn: parent; spacing: 10; Text { anchors.horizontalCenter: parent.horizontalCenter; text: "☁"; color: "#c37aff"; font.pixelSize: 42 }; Text { anchors.horizontalCenter: parent.horizontalCenter; text: tr("Погода и прогноз", "Weather & forecast"); color: "white"; font.pixelSize: 23; font.bold: true }; Text { anchors.horizontalCenter: parent.horizontalCenter; text: tr("Выбери город — TUFF сможет показывать текущие условия и прогноз.", "Choose a city for current conditions and forecast."); color: muted; font.pixelSize: 12 } }
+                            Column { anchors.centerIn: parent; spacing: 10; Text { anchors.horizontalCenter: parent.horizontalCenter; text: "☁"; color: "#c37aff"; font.pixelSize: 42 }
+Text { anchors.horizontalCenter: parent.horizontalCenter; text: tr("Погода и прогноз", "Weather & forecast"); color: "white"; font.pixelSize: 23; font.bold: true }
+Text { anchors.horizontalCenter: parent.horizontalCenter; text: tr("Выбери город — TUFF сможет показывать текущие условия и прогноз.", "Choose a city for current conditions and forecast."); color: muted; font.pixelSize: 12 } }
                         }
                     }
                 }
                 Item {
                     ColumnLayout { anchors.fill: parent; spacing: 14
                         GlassCard { Layout.fillWidth: true; Layout.preferredHeight: 180
-                            Column { anchors.centerIn: parent; spacing: 10; Text { anchors.horizontalCenter: parent.horizontalCenter; text: "⌖"; color: "#ff6da9"; font.pixelSize: 42 }; Text { anchors.horizontalCenter: parent.horizontalCenter; text: tr("Яндекс Карты", "Yandex Maps"); color: "white"; font.pixelSize: 23; font.bold: true }; Text { anchors.horizontalCenter: parent.horizontalCenter; text: tr("Встроенная карта, поиск адреса и построение маршрута.", "Embedded map, address search and route planning."); color: muted; font.pixelSize: 12 } }
+                            Column { anchors.centerIn: parent; spacing: 10; Text { anchors.horizontalCenter: parent.horizontalCenter; text: "⌖"; color: "#ff6da9"; font.pixelSize: 42 }
+Text { anchors.horizontalCenter: parent.horizontalCenter; text: tr("Яндекс Карты", "Yandex Maps"); color: "white"; font.pixelSize: 23; font.bold: true }
+Text { anchors.horizontalCenter: parent.horizontalCenter; text: tr("Встроенная карта, поиск адреса и построение маршрута.", "Embedded map, address search and route planning."); color: muted; font.pixelSize: 12 } }
                         }
                     }
                 }
@@ -316,8 +331,12 @@ ApplicationWindow {
                         GlassCard { Layout.fillWidth: true; Layout.preferredHeight: 220
                             Column { anchors.fill: parent; anchors.margins: 24; spacing: 15
                                 Text { text: tr("ПЕРСОНАЛИЗАЦИЯ", "PERSONALIZATION"); color: "#c48aff"; font.pixelSize: 10; font.bold: true; font.letterSpacing: 2 }
-                                RowLayout { Text { text: tr("Язык интерфейса", "Interface language"); color: "white"; font.pixelSize: 14 }; Item { Layout.fillWidth: true }; AccentButton { text: "RU / EN"; onClicked: english = !english } }
-                                RowLayout { Text { text: tr("Dynamic Island", "Dynamic Island"); color: "white"; font.pixelSize: 14 }; Item { Layout.fillWidth: true }; AccentButton { text: islandExpanded ? tr("Свернуть", "Collapse") : tr("Развернуть", "Expand"); onClicked: islandExpanded = !islandExpanded } }
+                                RowLayout { Text { text: tr("Язык интерфейса", "Interface language"); color: "white"; font.pixelSize: 14 }
+Item { Layout.fillWidth: true }
+AccentButton { text: "RU / EN"; onClicked: english = !english } }
+                                RowLayout { Text { text: tr("Dynamic Island", "Dynamic Island"); color: "white"; font.pixelSize: 14 }
+Item { Layout.fillWidth: true }
+AccentButton { text: islandExpanded ? tr("Свернуть", "Collapse") : tr("Развернуть", "Expand"); onClicked: islandExpanded = !islandExpanded } }
                                 Text { text: tr("Размер Island адаптируется к состоянию музыки и уведомлений. Оверлей можно отключить в будущих настройках.", "Island size adapts to music and notifications. Overlay toggle will be added in settings."); color: muted; font.pixelSize: 11; wrapMode: Text.WordWrap }
                             }
                         }
