@@ -11,7 +11,7 @@ ApplicationWindow {
     minimumWidth: 1120
     minimumHeight: 760
     visible: true
-    title: "TUFF Launcher 0.4.0"
+    title: "TUFF CONTROL CENTER 0.5.0"
     color: "#080711"
 
     property string page: "home"
@@ -145,6 +145,7 @@ ApplicationWindow {
                 }
                 Text { text: tr("РАБОЧЕЕ ПРОСТРАНСТВО", "WORKSPACE"); color: "#776985"; font.pixelSize: 9; font.bold: true; font.letterSpacing: 1.6; Layout.bottomMargin: 7 }
                 NavButton { Layout.fillWidth: true; Layout.preferredHeight: 47; text: tr("Главная", "Home"); glyph: "⌂"; selected: page === "home"; onClicked: go("home") }
+                NavButton { Layout.fillWidth: true; Layout.preferredHeight: 47; text: tr("Мой ПК", "My PC"); glyph: "▤"; selected: page === "pc"; onClicked: go("pc") }
                 NavButton { Layout.fillWidth: true; Layout.preferredHeight: 47; text: tr("Игровой центр", "Games"); glyph: "♧"; selected: page === "games"; onClicked: go("games") }
                 NavButton { Layout.fillWidth: true; Layout.preferredHeight: 47; text: tr("Музыка", "Music"); glyph: "♫"; selected: page === "music"; onClicked: go("music") }
                 NavButton { Layout.fillWidth: true; Layout.preferredHeight: 47; text: tr("Погода", "Weather"); glyph: "☁"; selected: page === "weather"; onClicked: go("weather") }
@@ -162,7 +163,7 @@ ApplicationWindow {
                 RowLayout {
                     Layout.fillWidth: true
                     AccentButton { text: english ? "EN" : "RU"; quiet: true; Layout.preferredWidth: 58; onClicked: english = !english }
-                    Text { text: "v0.4.0"; color: "#82748f"; font.pixelSize: 10 }
+                    Text { text: "v0.5.0"; color: "#82748f"; font.pixelSize: 10 }
                     Item { Layout.fillWidth: true }
                     AccentButton { text: "⚙"; quiet: true; Layout.preferredWidth: 43; onClicked: go("settings") }
                 }
@@ -178,7 +179,7 @@ ApplicationWindow {
                 Layout.preferredHeight: 54
                 Column {
                     spacing: 2
-                    Text { text: page === "home" ? tr("Главная панель", "Dashboard") : page === "games" ? tr("Игровой центр", "Game center") : page === "music" ? tr("Музыкальный центр", "Music center") : page === "weather" ? tr("Погода", "Weather") : page === "maps" ? tr("Карты и маршруты", "Maps & routes") : tr("Настройки", "Settings"); color: "white"; font.pixelSize: 21; font.bold: true }
+                    Text { text: page === "home" ? tr("Главная панель", "Dashboard") : page === "pc" ? tr("Мой компьютер", "My PC") : page === "games" ? tr("Игровой центр", "Game center") : page === "music" ? tr("Музыкальный центр", "Music center") : page === "weather" ? tr("Погода", "Weather") : page === "maps" ? tr("Карты и маршруты", "Maps & routes") : tr("Настройки", "Settings"); color: "white"; font.pixelSize: 21; font.bold: true }
                     Text { text: tr("ТВОЁ ПРОСТРАНСТВО. ТВОИ ПРАВИЛА.", "YOUR SPACE. YOUR RULES."); color: "#917ba6"; font.pixelSize: 8; font.letterSpacing: 1.5 }
                 }
                 Item { Layout.fillWidth: true }
@@ -189,7 +190,7 @@ ApplicationWindow {
             StackLayout {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                currentIndex: ["home","games","music","weather","maps","settings"].indexOf(page)
+                currentIndex: ["home","pc","games","music","weather","maps","settings"].indexOf(page)
 
                 Flickable {
                     clip: true
@@ -204,7 +205,7 @@ ApplicationWindow {
                             Layout.fillWidth: true; Layout.preferredHeight: 174
                             clip: true
                             Rectangle { anchors.right: parent.right; anchors.top: parent.top; width: 440; height: parent.height; radius: 100; rotation: -12; color: "#38205e"; opacity: 0.55 }
-                            Text { anchors.right: parent.right; anchors.rightMargin: 70; anchors.verticalCenter: parent.verticalCenter; text: "♛"; color: "#c184ff"; opacity: 0.22; font.pixelSize: 145 }
+                            Text { id: homeFan; anchors.right: parent.right; anchors.rightMargin: 70; anchors.verticalCenter: parent.verticalCenter; text: "✥"; color: "#c184ff"; opacity: 0.55; font.pixelSize: 125; NumberAnimation on rotation { from: 0; to: 360; duration: 2200; loops: Animation.Infinite } }
                             Column {
                                 anchors.left: parent.left; anchors.leftMargin: 25; anchors.verticalCenter: parent.verticalCenter; spacing: 9
                                 Text { text: tr("ДОБРО ПОЖАЛОВАТЬ", "WELCOME BACK"); color: "#c48aff"; font.pixelSize: 10; font.bold: true; font.letterSpacing: 2 }
@@ -218,7 +219,7 @@ ApplicationWindow {
                             columnSpacing: 12; rowSpacing: 12
                             MetricCard { Layout.fillWidth: true; Layout.preferredHeight: 139; glyph: "▣"; label: "CPU"; value: systemInfo.cpuUsage + "%"; detail: tr("Загрузка процессора", "Processor load"); percent: systemInfo.cpuUsage }
                             MetricCard { Layout.fillWidth: true; Layout.preferredHeight: 139; glyph: "▤"; label: "RAM"; value: systemInfo.memoryPercent + "%"; detail: systemInfo.memoryText; percent: systemInfo.memoryPercent }
-                            MetricCard { Layout.fillWidth: true; Layout.preferredHeight: 139; glyph: "◈"; label: "GPU"; value: systemInfo.gpuUsage; detail: tr("Нет подтверждённых данных", "No verified data"); percent: 0 }
+                            MetricCard { Layout.fillWidth: true; Layout.preferredHeight: 139; glyph: "◈"; label: "GPU"; value: systemInfo.gpuUsage; detail: tr("Загрузка видеокарты", "GPU utilization"); percent: 0 }
                             MetricCard { Layout.fillWidth: true; Layout.preferredHeight: 139; glyph: "♨"; label: tr("ТЕМПЕРАТУРА", "TEMPERATURE"); value: systemInfo.cpuTemperature; detail: tr("Датчик CPU", "CPU sensor"); percent: 0 }
                         }
                         GridLayout {
@@ -290,6 +291,26 @@ Text { text: tr("МАРШРУТЫ", "ROUTES"); color: "#a989c2"; font.pixelSize:
                 }
 
                 Item {
+                    Flickable { anchors.fill: parent; clip: true; contentWidth: width; contentHeight: pcColumn.implicitHeight
+                        ColumnLayout { id: pcColumn; width: parent.width; spacing: 13
+                            GlassCard { Layout.fillWidth: true; Layout.preferredHeight: 115
+                                Column { anchors.fill: parent; anchors.margins: 18; spacing: 8
+                                    Text { text: tr("ИНФОРМАЦИЯ ОБ УСТРОЙСТВЕ", "DEVICE INFORMATION"); color: "#c48aff"; font.pixelSize: 9; font.bold: true; font.letterSpacing: 1.5 }
+                                    Text { text: systemInfo.processorName; color: "white"; font.pixelSize: 18; font.bold: true; wrapMode: Text.WordWrap }
+                                    Text { text: "Windows 10 / 11 · x64"; color: "#8d829b"; font.pixelSize: 10 }
+                                }
+                            }
+                            GridLayout { Layout.fillWidth: true; columns: 2; columnSpacing: 12; rowSpacing: 12
+                                MetricCard { Layout.fillWidth: true; Layout.preferredHeight: 135; label: "CPU"; value: systemInfo.cpuUsage + "%"; detail: tr("Загрузка процессора", "CPU utilization") }
+                                MetricCard { Layout.fillWidth: true; Layout.preferredHeight: 135; label: "GPU"; value: systemInfo.gpuUsage; detail: tr("Загрузка видеокарты", "GPU utilization") }
+                                MetricCard { Layout.fillWidth: true; Layout.preferredHeight: 135; label: "RAM"; value: systemInfo.memoryPercent + "%"; detail: systemInfo.memoryText }
+                                MetricCard { Layout.fillWidth: true; Layout.preferredHeight: 135; label: tr("ТЕМПЕРАТУРА CPU", "CPU TEMPERATURE"); value: systemInfo.cpuTemperature; detail: tr("При наличии датчика", "If sensor is available") }
+                                MetricCard { Layout.fillWidth: true; Layout.preferredHeight: 135; label: tr("ТЕМПЕРАТУРА GPU", "GPU TEMPERATURE"); value: systemInfo.gpuTemperature; detail: tr("Датчик пока не подключён", "Sensor backend not connected") }
+                            }
+                        }
+                    }
+                }
+                Item {
                     ColumnLayout {
                         anchors.fill: parent; spacing: 14
                         GlassCard { Layout.fillWidth: true; Layout.preferredHeight: 150
@@ -318,24 +339,51 @@ AccentButton { Layout.fillWidth: true; Layout.preferredHeight: 70; text: "Discor
                         }
                     }
                 }
-                Item {
-                    ColumnLayout { anchors.fill: parent; spacing: 12
-                        GlassCard { Layout.fillWidth: true; Layout.preferredHeight: 112
-                            ColumnLayout { anchors.fill: parent; anchors.margins: 18; spacing: 9
-                                Text { text: tr("ПОИСК ПО ГОРОДУ", "SEARCH BY CITY"); color: "#c48aff"; font.pixelSize: 10; font.bold: true; font.letterSpacing: 2 }
-                                RowLayout { Layout.fillWidth: true
-                                    TextField { id: cityField; Layout.fillWidth: true; placeholderText: tr("Например: Berlin, Москва, Казань", "For example: Berlin, Moscow"); color: "white"; placeholderTextColor: "#897b99"; selectByMouse: true
-                                        background: Rectangle { radius: 12; color: "#21172e"; border.color: cityField.activeFocus ? "#a45bff" : "#49305f" }
-                                        onAccepted: weatherButton.clicked()
+                Flickable {
+                    clip: true; contentWidth: width; contentHeight: weatherColumn.implicitHeight
+                    ColumnLayout { id: weatherColumn; width: parent.width; spacing: 13
+                        GlassCard { Layout.fillWidth: true; Layout.preferredHeight: 82
+                            RowLayout { anchors.fill: parent; anchors.margins: 15
+                                TextField { id: cityField; Layout.fillWidth: true; placeholderText: tr("Введи город: Москва, Берлин, Лондон…", "Enter a city…"); color: "white"; placeholderTextColor: "#897b99"; selectByMouse: true
+                                    background: Rectangle { radius: 12; color: "#21172e"; border.color: cityField.activeFocus ? "#a45bff" : "#49305f" }
+                                    onAccepted: systemInfo.openWeather(text)
+                                }
+                                AccentButton { text: tr("Показать", "Get weather"); Layout.preferredWidth: 130; onClicked: systemInfo.openWeather(cityField.text) }
+                            }
+                        }
+                        GlassCard { Layout.fillWidth: true; Layout.preferredHeight: 205
+                            RowLayout { anchors.fill: parent; anchors.margins: 22
+                                Column { Layout.fillWidth: true; spacing: 8
+                                    Text { text: systemInfo.weatherCity || tr("ТВОЙ ГОРОД", "YOUR CITY"); color: "#c48aff"; font.pixelSize: 10; font.bold: true; letterSpacing: 1.5 }
+                                    Text { text: systemInfo.weatherTemperature; color: "white"; font.pixelSize: 58; font.bold: true }
+                                    Text { text: systemInfo.weatherDescription; color: "#e9def5"; font.pixelSize: 16; font.bold: true }
+                                    Text { text: systemInfo.weatherHighLow; color: "#a99bb5"; font.pixelSize: 11 }
+                                }
+                                Text { text: "☀"; color: "#c58aff"; font.pixelSize: 92 }
+                            }
+                        }
+                        GridLayout { Layout.fillWidth: true; columns: 3; columnSpacing: 10; rowSpacing: 10
+                            MetricCard { Layout.fillWidth: true; Layout.preferredHeight: 112; label: tr("ОЩУЩАЕТСЯ", "FEELS LIKE"); value: systemInfo.weatherFeelsLike; detail: tr("Температура", "Temperature") }
+                            MetricCard { Layout.fillWidth: true; Layout.preferredHeight: 112; label: tr("ВЛАЖНОСТЬ", "HUMIDITY"); value: systemInfo.weatherHumidity; detail: tr("Воздух", "Air") }
+                            MetricCard { Layout.fillWidth: true; Layout.preferredHeight: 112; label: tr("ВЕТЕР", "WIND"); value: systemInfo.weatherWind; detail: tr("Скорость", "Speed") }
+                        }
+                        GlassCard { Layout.fillWidth: true; Layout.preferredHeight: 150
+                            Column { anchors.fill: parent; anchors.margins: 16; spacing: 10
+                                Text { text: tr("ПРОГНОЗ НА 5 ДНЕЙ", "5-DAY FORECAST"); color: "#c48aff"; font.pixelSize: 9; font.bold: true; letterSpacing: 1.5 }
+                                RowLayout { width: parent.width; spacing: 6
+                                    Repeater { model: systemInfo.weatherForecast
+                                        delegate: GlassCard { Layout.fillWidth: true; Layout.preferredHeight: 82
+                                            Column { anchors.centerIn: parent; spacing: 5
+                                                Text { anchors.horizontalCenter: parent.horizontalCenter; text: modelData.day; color: "#a99bb5"; font.pixelSize: 9 }
+                                                Text { anchors.horizontalCenter: parent.horizontalCenter; text: modelData.icon; color: "#c48aff"; font.pixelSize: 17 }
+                                                Text { anchors.horizontalCenter: parent.horizontalCenter; text: modelData.high + " / " + modelData.low; color: "white"; font.pixelSize: 9 }
+                                            }
+                                        }
                                     }
-                                    AccentButton { id: weatherButton; text: tr("Найти", "Search"); Layout.preferredWidth: 110; onClicked: { if (cityField.text.trim().length > 0) { weatherCity = cityField.text.trim(); weatherUrl = "https://www.google.com/search?q=" + encodeURIComponent("weather " + weatherCity); weatherView.url = weatherUrl } } }
                                 }
                             }
                         }
-                        GlassCard { Layout.fillWidth: true; Layout.fillHeight: true; clip: true
-                            WebEngineView { id: weatherView; anchors.fill: parent; url: weatherUrl !== "" ? weatherUrl : "about:blank" }
-                            Text { anchors.centerIn: parent; visible: weatherUrl === ""; text: tr("Введи город выше — здесь откроется прогноз", "Enter a city above to view its forecast"); color: "#b7a9c8"; font.pixelSize: 14 }
-                        }
+                        Text { text: systemInfo.weatherStatus === "loading" ? tr("Загружаем прогноз…", "Loading forecast…") : systemInfo.weatherStatus === "error" ? systemInfo.weatherDescription : ""; color: "#c48aff"; font.pixelSize: 10 }
                     }
                 }
                 Item {
