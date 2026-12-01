@@ -338,8 +338,6 @@ AccentButton { Layout.fillWidth: true; Layout.preferredHeight: 70; text: "Discor
                         }
                     }
                 }
-                    }
-                }
                 Item {
                     ColumnLayout { anchors.fill: parent; spacing: 14
                         GlassCard { Layout.fillWidth: true; Layout.preferredHeight: 180
