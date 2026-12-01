@@ -7,9 +7,9 @@
 int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
-    QGuiApplication::setApplicationName(QStringLiteral("TUFF CONTROL CENTER"));
+    QGuiApplication::setApplicationName(QStringLiteral("TUFF Launcher"));
     QGuiApplication::setOrganizationName(QStringLiteral("TUFF"));
-    QGuiApplication::setApplicationVersion(QStringLiteral("0.2.0"));
+    QGuiApplication::setApplicationVersion(QStringLiteral("0.3.0"));
     QQuickStyle::setStyle(QStringLiteral("Basic"));
 
     SystemInfo systemInfo;
