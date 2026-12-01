@@ -1,13 +1,20 @@
-# TUFF CONTROL CENTER 0.1.0
+# TUFF CONTROL CENTER
 
-Первый C++-каркас TUFF Launcher для Windows 10/11 x64.
+Premium Windows desktop control center built with C++20 and Qt 6 / Qt Quick.
 
-## Сейчас есть
-- C++20 и Qt 6 / Qt Quick.
-- Пустая оболочка с боковым меню: Overview, Games, Music, Weather, Map.
-- Переключение разделов и базовая визуальная система TUFF.
-- CMake-проект и GitHub Actions workflow для автоматической сборки Windows x64.
+## Current build (0.2.0)
+- Dark graphite interface with violet accents and animated interactive controls.
+- Live Windows CPU utilization and physical memory usage.
+- CPU / GPU temperature and GPU utilization fields clearly report unavailable until a compatible sensor backend is added; no fake readings.
+- Dynamic Island-style compact music/status capsule.
+- Steam and Discord launch shortcuts.
+- Yandex Music opens through its official web player.
+- Weather search and destination routing open current results in the browser.
+- Windows x64 CI build with a downloadable ZIP artifact.
 
-Разделы пока являются заглушками. Интеграции игр, музыка, погода, карты и мониторинг будут добавляться отдельными этапами.
+## Build
+Use Qt 6.8.3 MSVC 2022 x64, CMake 3.24+, and Visual Studio 2022.
+The GitHub Actions workflow builds and packages the Windows application automatically.
 
-Сборка запускается в GitHub Actions. После успешного запуска скачай артефакт `TUFF-Windows-x64`.
+## Roadmap
+Native Windows media-session controls, hardware sensor backends (CPU/GPU temperatures and GPU load), embedded live weather, and an interactive map are planned follow-up integrations.
