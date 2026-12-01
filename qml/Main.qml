@@ -335,7 +335,7 @@ AccentButton { Layout.fillWidth: true; Layout.preferredHeight: 70; text: "Discor
                             }
                         }
                         GlassCard { Layout.fillWidth: true; Layout.fillHeight: true; clip: true
-                            WebEngineView { id: musicView; anchors.fill: parent; url: "https://music.yandex.ru/" }
+                            WebEngineView { id: musicView; anchors.fill: parent; url: "https://music.yandex.ru/"; settings.playbackRequiresUserGesture: false }
                         }
                     }
                 }
@@ -387,11 +387,19 @@ AccentButton { Layout.fillWidth: true; Layout.preferredHeight: 70; text: "Discor
                     }
                 }
                 Item {
-                    ColumnLayout { anchors.fill: parent; spacing: 14
-                        GlassCard { Layout.fillWidth: true; Layout.preferredHeight: 180
-                            Column { anchors.centerIn: parent; spacing: 10; Text { anchors.horizontalCenter: parent.horizontalCenter; text: "⌖"; color: "#ff6da9"; font.pixelSize: 42 }
-Text { anchors.horizontalCenter: parent.horizontalCenter; text: tr("Яндекс Карты", "Yandex Maps"); color: "white"; font.pixelSize: 23; font.bold: true }
-Text { anchors.horizontalCenter: parent.horizontalCenter; text: tr("Встроенная карта, поиск адреса и построение маршрута.", "Embedded map, address search and route planning."); color: muted; font.pixelSize: 12 } }
+                    ColumnLayout { anchors.fill: parent; spacing: 12
+                        GlassCard { Layout.fillWidth: true; Layout.preferredHeight: 86
+                            RowLayout { anchors.fill: parent; anchors.margins: 15
+                                TextField { id: mapSearch; Layout.fillWidth: true; placeholderText: tr("Поиск адреса или места…", "Search address or place…"); color: "white"; placeholderTextColor: "#897b99"; selectByMouse: true
+                                    background: Rectangle { radius: 12; color: "#21172e"; border.color: mapSearch.activeFocus ? "#a45bff" : "#49305f" }
+                                    onAccepted: mapView.url = "https://www.openstreetmap.org/search?query=" + encodeURIComponent(text)
+                                }
+                                AccentButton { text: tr("Найти", "Search"); Layout.preferredWidth: 105; onClicked: if (mapSearch.text.trim().length > 0) mapView.url = "https://www.openstreetmap.org/search?query=" + encodeURIComponent(mapSearch.text.trim()) }
+                                AccentButton { text: tr("Главная карта", "Map home"); quiet: true; Layout.preferredWidth: 115; onClicked: mapView.url = "https://www.openstreetmap.org/" }
+                            }
+                        }
+                        GlassCard { Layout.fillWidth: true; Layout.fillHeight: true; clip: true
+                            WebEngineView { id: mapView; anchors.fill: parent; url: "https://www.openstreetmap.org/" }
                         }
                     }
                 }
