@@ -25,13 +25,13 @@ ApplicationWindow {
 
     component Panel: Rectangle {
         radius: 18
-        color: panel
+        color: "#141620"
         border.color: "#252838"
         border.width: 1
     }
     component ActionButton: Button {
         id: control
-        property color accent: violet
+        property color accent: "#9b78ff"
         contentItem: Text {
             text: control.text
             color: control.enabled ? "#f4f2ff" : muted
@@ -59,13 +59,13 @@ ApplicationWindow {
             spacing: 9
             RowLayout {
                 width: parent.width
-                Text { text: glyph; color: violet; font.pixelSize: 19; font.bold: true }
+                Text { text: glyph; color: "#9b78ff"; font.pixelSize: 19; font.bold: true }
                 Text { text: label; color: muted; font.pixelSize: 12; font.letterSpacing: 1; font.bold: true }
                 Item { Layout.fillWidth: true }
                 Rectangle { width: 7; height: 7; radius: 4; color: "#7e68d8" }
             }
             Text { text: value; color: "#f4f2ff"; font.pixelSize: 28; font.bold: true }
-            Text { text: detail; color: muted; font.pixelSize: 11 }
+            Text { text: detail; color: "#85879a"; font.pixelSize: 11 }
             Rectangle {
                 width: parent.width; height: 5; radius: 3; color: "#292b39"
                 Rectangle {

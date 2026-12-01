@@ -2,6 +2,7 @@
 #include <QDesktopServices>
 #include <QProcess>
 #include <QUrl>
+#include <cstring>
 #ifdef Q_OS_WIN
 #  include <windows.h>
 #  include <intrin.h>
