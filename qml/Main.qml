@@ -354,7 +354,7 @@ AccentButton { Layout.fillWidth: true; Layout.preferredHeight: 70; text: "Discor
                         GlassCard { Layout.fillWidth: true; Layout.preferredHeight: 205
                             RowLayout { anchors.fill: parent; anchors.margins: 22
                                 Column { Layout.fillWidth: true; spacing: 8
-                                    Text { text: systemInfo.weatherCity || tr("ТВОЙ ГОРОД", "YOUR CITY"); color: "#c48aff"; font.pixelSize: 10; font.bold: true; letterSpacing: 1.5 }
+                                    Text { text: systemInfo.weatherCity || tr("ТВОЙ ГОРОД", "YOUR CITY"); color: "#c48aff"; font.pixelSize: 10; font.bold: true; font.letterSpacing: 1.5 }
                                     Text { text: systemInfo.weatherTemperature; color: "white"; font.pixelSize: 58; font.bold: true }
                                     Text { text: systemInfo.weatherDescription; color: "#e9def5"; font.pixelSize: 16; font.bold: true }
                                     Text { text: systemInfo.weatherHighLow; color: "#a99bb5"; font.pixelSize: 11 }
@@ -369,7 +369,7 @@ AccentButton { Layout.fillWidth: true; Layout.preferredHeight: 70; text: "Discor
                         }
                         GlassCard { Layout.fillWidth: true; Layout.preferredHeight: 150
                             Column { anchors.fill: parent; anchors.margins: 16; spacing: 10
-                                Text { text: tr("ПРОГНОЗ НА 5 ДНЕЙ", "5-DAY FORECAST"); color: "#c48aff"; font.pixelSize: 9; font.bold: true; letterSpacing: 1.5 }
+                                Text { text: tr("ПРОГНОЗ НА 5 ДНЕЙ", "5-DAY FORECAST"); color: "#c48aff"; font.pixelSize: 9; font.bold: true; font.letterSpacing: 1.5 }
                                 RowLayout { width: parent.width; spacing: 6
                                     Repeater { model: systemInfo.weatherForecast
                                         delegate: GlassCard { Layout.fillWidth: true; Layout.preferredHeight: 82
