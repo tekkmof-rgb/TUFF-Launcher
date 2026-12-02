@@ -1,0 +1,135 @@
+import { Button } from "std-widgets.slint";
+
+export component MainWindow inherits Window {
+    title: "TUFF CONTROL CENTER";
+    width: 1440px;
+    height: 900px;
+    min-width: 1080px;
+    min-height: 700px;
+    background: #0b0f18;
+
+    in-out property <string> current-page: "Главная";
+    in-out property <string> cpu-value: "Считывание…";
+    in-out property <string> memory-value: "Считывание…";
+    callback navigate(string);
+    callback launch-steam();
+    callback launch-discord();
+    callback open-music();
+    callback open-settings();
+
+    Rectangle {
+        background: #0b0f18;
+        HorizontalLayout {
+            spacing: 18px;
+            padding: 20px;
+            Rectangle {
+                width: 224px;
+                background: #111722;
+                border-radius: 18px;
+                border-width: 1px;
+                border-color: #293345;
+                VerticalLayout {
+                    padding: 18px;
+                    spacing: 10px;
+                    HorizontalLayout {
+                        alignment: center;
+                        spacing: 10px;
+                        Rectangle {
+                            width: 44px;
+                            height: 44px;
+                            border-radius: 13px;
+                            background: #8244c5;
+                            Text { text: "T"; color: white; font-size: 27px; horizontal-alignment: center; vertical-alignment: center; }
+                        }
+                        VerticalLayout {
+                            Text { text: "TUFF"; color: white; font-size: 22px; font-weight: 800; }
+                            Text { text: "CONTROL CENTER"; color: #b58ae8; font-size: 9px; }
+                        }
+                    }
+                    Text { text: "РАБОЧЕЕ ПРОСТРАНСТВО"; color: #78859a; font-size: 9px; }
+                    for item[index] in ["Главная", "Мой ПК", "Игры", "Музыка", "Погода", "Карты", "Новости TUFF"] : Button {
+                        text: item;
+                        clicked => { root.navigate(item); }
+                    }
+                    Rectangle { height: 1px; background: #293345; }
+                    Text { text: "TUFF DESKTOP"; color: #b58ae8; font-size: 10px; }
+                    Text { text: "Windows Desktop"; color: #aab4c5; font-size: 10px; }
+                    Button { text: "Настройки"; clicked => { root.open-settings(); root.navigate("Настройки"); } }
+                    Text { text: "v0.6.0 • SLINT"; color: #778398; font-size: 9px; }
+                }
+            }
+            VerticalLayout {
+                spacing: 16px;
+                Text { text: root.current-page; color: white; font-size: 27px; font-weight: 700; }
+                Rectangle {
+                    height: 176px;
+                    border-radius: 18px;
+                    background: #171d2b;
+                    border-width: 1px;
+                    border-color: #343e53;
+                    VerticalLayout {
+                        padding: 26px;
+                        alignment: center;
+                        spacing: 10px;
+                        Text { text: "TUFF CONTROL CENTER / DESKTOP"; color: #b58ae8; font-size: 10px; }
+                        Text { text: "Всё нужное. В одном месте."; color: white; font-size: 30px; font-weight: 700; }
+                        Text { text: "Новая нативная оболочка на Slint и C++."; color: #aab4c5; font-size: 13px; }
+                    }
+                }
+                Text { text: "СОСТОЯНИЕ СИСТЕМЫ"; color: #b58ae8; font-size: 10px; }
+                HorizontalLayout {
+                    spacing: 12px;
+                    Rectangle {
+                        width: 210px; height: 122px; border-radius: 16px;
+                        background: #151c29; border-width: 1px; border-color: #303b50;
+                        VerticalLayout { padding: 16px; spacing: 8px;
+                            Text { text: "CPU"; color: #b58ae8; font-size: 11px; }
+                            Text { text: root.cpu-value; color: white; font-size: 27px; font-weight: 700; }
+                            Text { text: "Загрузка процессора"; color: #8d9aaf; font-size: 10px; }
+                        }
+                    }
+                    Rectangle {
+                        width: 210px; height: 122px; border-radius: 16px;
+                        background: #151c29; border-width: 1px; border-color: #303b50;
+                        VerticalLayout { padding: 16px; spacing: 8px;
+                            Text { text: "RAM"; color: #b58ae8; font-size: 11px; }
+                            Text { text: root.memory-value; color: white; font-size: 27px; font-weight: 700; }
+                            Text { text: "Использование памяти"; color: #8d9aaf; font-size: 10px; }
+                        }
+                    }
+                }
+                Rectangle {
+                    border-radius: 16px;
+                    background: #151c29;
+                    border-width: 1px;
+                    border-color: #303b50;
+                    VerticalLayout {
+                        padding: 20px;
+                        spacing: 12px;
+                        Text { text: "БЫСТРЫЙ ЗАПУСК"; color: #b58ae8; font-size: 10px; }
+                        Text { text: "Твои приложения"; color: white; font-size: 19px; font-weight: 700; }
+                        HorizontalLayout {
+                            spacing: 10px;
+                            Button { text: "Запустить Steam"; clicked => { root.launch-steam(); } }
+                            Button { text: "Открыть Discord"; clicked => { root.launch-discord(); } }
+                            Button { text: "Yandex Music"; clicked => { root.open-music(); } }
+                        }
+                    }
+                }
+                Rectangle {
+                    border-radius: 16px;
+                    background: #151c29;
+                    border-width: 1px;
+                    border-color: #303b50;
+                    VerticalLayout {
+                        padding: 20px;
+                        spacing: 8px;
+                        Text { text: "TUFF / NEWS"; color: #b58ae8; font-size: 10px; }
+                        Text { text: "Новости проекта"; color: white; font-size: 19px; font-weight: 700; }
+                        Text { text: "Здесь будут обновления TUFF, журнал изменений и объявления разработчика."; color: #aab4c5; font-size: 12px; }
+                    }
+                }
+            }
+        }
+    }
+}
