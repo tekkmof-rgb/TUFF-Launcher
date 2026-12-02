@@ -1,14 +1,14 @@
 import { Button } from "std-widgets.slint";
 
 export component MainWindow inherits Window {
-    title: "TUFF CONTROL CENTER";
+    title: "TUFF Launcher";
     width: 1440px;
     height: 900px;
-    background: #0b0f18;
+    background: #0b0d13;
 
     in-out property <string> current-page: "Главная";
-    in-out property <string> cpu-value: "Считывание…";
-    in-out property <string> memory-value: "Считывание…";
+    in-out property <string> cpu-value: "—";
+    in-out property <string> memory-value: "—";
     callback navigate(string);
     callback launch-steam();
     callback launch-discord();
@@ -16,115 +16,243 @@ export component MainWindow inherits Window {
     callback open-settings();
 
     Rectangle {
-        background: #0b0f18;
+        background: #0b0d13;
         HorizontalLayout {
-            spacing: 18px;
-            padding: 20px;
+            spacing: 0px;
+
             Rectangle {
-                width: 224px;
-                background: #111722;
-                border-radius: 18px;
+                width: 236px;
+                background: #10121b;
                 border-width: 1px;
-                border-color: #293345;
+                border-color: #202231;
                 VerticalLayout {
                     padding: 18px;
-                    spacing: 10px;
+                    spacing: 14px;
+
                     HorizontalLayout {
-                        alignment: center;
                         spacing: 10px;
+                        alignment: center;
                         Rectangle {
-                            width: 44px;
-                            height: 44px;
-                            border-radius: 13px;
-                            background: #8244c5;
-                            Text { text: "T"; color: white; font-size: 27px; horizontal-alignment: center; vertical-alignment: center; }
+                            width: 38px;
+                            height: 38px;
+                            border-radius: 11px;
+                            background: #762de0;
+                            Text { text: "T"; color: white; font-size: 25px; font-weight: 800; horizontal-alignment: center; vertical-alignment: center; }
                         }
                         VerticalLayout {
-                            Text { text: "TUFF"; color: white; font-size: 22px; font-weight: 800; }
-                            Text { text: "CONTROL CENTER"; color: #b58ae8; font-size: 9px; }
+                            spacing: 1px;
+                            Text { text: "TUFF"; color: white; font-size: 19px; font-weight: 800; }
+                            Text { text: "LAUNCHER"; color: #a66af0; font-size: 9px; }
                         }
                     }
-                    Text { text: "РАБОЧЕЕ ПРОСТРАНСТВО"; color: #78859a; font-size: 9px; }
-                    for item[index] in ["Главная", "Мой ПК", "Игры", "Музыка", "Погода", "Карты", "Новости TUFF"] : Button {
+
+                    Rectangle { height: 18px; background: transparent; }
+                    Text { text: "МЕНЮ"; color: #747b8e; font-size: 9px; }
+                    for item[index] in ["Главная", "Приложения", "Игры", "Мой ПК", "Погода", "Карты", "Новости TUFF"] : Button {
                         text: item;
                         clicked => { root.navigate(item); }
                     }
-                    Rectangle { height: 1px; background: #293345; }
-                    Text { text: "TUFF DESKTOP"; color: #b58ae8; font-size: 10px; }
-                    Text { text: "Windows Desktop"; color: #aab4c5; font-size: 10px; }
+                    Rectangle { height: 1px; background: #262838; }
                     Button { text: "Настройки"; clicked => { root.open-settings(); root.navigate("Настройки"); } }
-                    Text { text: "v0.6.0 • SLINT"; color: #778398; font-size: 9px; }
+                    Rectangle { height: 80px; background: transparent; }
+                    Rectangle {
+                        border-radius: 13px;
+                        background: #171522;
+                        border-width: 1px;
+                        border-color: #33234b;
+                        VerticalLayout {
+                            padding: 13px;
+                            spacing: 6px;
+                            Text { text: "TUFF DESKTOP"; color: #b57af4; font-size: 10px; }
+                            Text { text: "Лаунчер для Windows"; color: white; font-size: 12px; }
+                            Text { text: "Простой. Быстрый. Твой."; color: #85899b; font-size: 10px; }
+                        }
+                    }
+                    Text { text: "TUFF LAUNCHER • SLINT"; color: #6d7282; font-size: 9px; }
                 }
             }
+
             VerticalLayout {
-                spacing: 16px;
-                Text { text: root.current-page; color: white; font-size: 27px; font-weight: 700; }
-                Rectangle {
-                    height: 176px;
-                    border-radius: 18px;
-                    background: #171d2b;
-                    border-width: 1px;
-                    border-color: #343e53;
+                padding: 24px;
+                spacing: 15px;
+
+                HorizontalLayout {
+                    alignment: center;
+                    Text { text: root.current-page; color: white; font-size: 26px; font-weight: 700; }
+                    Rectangle { background: transparent; }
                     VerticalLayout {
-                        padding: 26px;
-                        alignment: center;
-                        spacing: 10px;
-                        Text { text: "TUFF CONTROL CENTER / DESKTOP"; color: #b58ae8; font-size: 10px; }
-                        Text { text: "Всё нужное. В одном месте."; color: white; font-size: 30px; font-weight: 700; }
-                        Text { text: "Новая нативная оболочка на Slint и C++."; color: #aab4c5; font-size: 13px; }
+                        alignment: end;
+                        spacing: 2px;
+                        Text { text: "TUFF CONTROL CENTER"; color: #b57af4; font-size: 9px; }
+                        Text { text: "Windows Desktop"; color: #85899b; font-size: 10px; }
                     }
                 }
-                Text { text: "СОСТОЯНИЕ СИСТЕМЫ"; color: #b58ae8; font-size: 10px; }
+
+                Rectangle {
+                    height: 120px;
+                    border-radius: 16px;
+                    background: #151722;
+                    border-width: 1px;
+                    border-color: #2a2b3b;
+                    HorizontalLayout {
+                        padding: 22px;
+                        alignment: center;
+                        VerticalLayout {
+                            spacing: 8px;
+                            Text { text: "ТВОЁ ПРОСТРАНСТВО"; color: #b57af4; font-size: 9px; }
+                            Text { text: "Всё нужное. В одном месте."; color: white; font-size: 27px; font-weight: 700; }
+                            Text { text: "Приложения, игры и состояние компьютера — без лишнего."; color: #a0a4b4; font-size: 12px; }
+                        }
+                        Rectangle { background: transparent; }
+                        Rectangle {
+                            width: 170px;
+                            border-radius: 13px;
+                            background: #1c1929;
+                            border-width: 1px;
+                            border-color: #3b2854;
+                            VerticalLayout {
+                                padding: 13px;
+                                alignment: center;
+                                spacing: 5px;
+                                Text { text: "TUFF"; color: #c28aff; font-size: 24px; font-weight: 800; horizontal-alignment: center; }
+                                Text { text: "DESKTOP"; color: #a0a4b4; font-size: 9px; horizontal-alignment: center; }
+                            }
+                        }
+                    }
+                }
+
                 HorizontalLayout {
                     spacing: 12px;
                     Rectangle {
-                        width: 210px; height: 122px; border-radius: 16px;
-                        background: #151c29; border-width: 1px; border-color: #303b50;
-                        VerticalLayout { padding: 16px; spacing: 8px;
-                            Text { text: "CPU"; color: #b58ae8; font-size: 11px; }
+                        width: 1px;
+                        background: transparent;
+                    }
+                    Rectangle {
+                        border-radius: 14px;
+                        background: #141722;
+                        border-width: 1px;
+                        border-color: #292d3d;
+                        VerticalLayout {
+                            padding: 15px;
+                            spacing: 8px;
+                            Text { text: "СИСТЕМА"; color: #b57af4; font-size: 9px; }
+                            Text { text: "Процессор"; color: #a0a4b4; font-size: 11px; }
                             Text { text: root.cpu-value; color: white; font-size: 27px; font-weight: 700; }
-                            Text { text: "Загрузка процессора"; color: #8d9aaf; font-size: 10px; }
+                            Text { text: "Текущая загрузка"; color: #777e91; font-size: 9px; }
                         }
                     }
                     Rectangle {
-                        width: 210px; height: 122px; border-radius: 16px;
-                        background: #151c29; border-width: 1px; border-color: #303b50;
-                        VerticalLayout { padding: 16px; spacing: 8px;
-                            Text { text: "RAM"; color: #b58ae8; font-size: 11px; }
+                        border-radius: 14px;
+                        background: #141722;
+                        border-width: 1px;
+                        border-color: #292d3d;
+                        VerticalLayout {
+                            padding: 15px;
+                            spacing: 8px;
+                            Text { text: "ПАМЯТЬ"; color: #b57af4; font-size: 9px; }
+                            Text { text: "Оперативная память"; color: #a0a4b4; font-size: 11px; }
                             Text { text: root.memory-value; color: white; font-size: 27px; font-weight: 700; }
-                            Text { text: "Использование памяти"; color: #8d9aaf; font-size: 10px; }
+                            Text { text: "Использование RAM"; color: #777e91; font-size: 9px; }
+                        }
+                    }
+                    Rectangle {
+                        border-radius: 14px;
+                        background: #141722;
+                        border-width: 1px;
+                        border-color: #292d3d;
+                        VerticalLayout {
+                            padding: 15px;
+                            spacing: 8px;
+                            Text { text: "ВИДЕОКАРТА"; color: #b57af4; font-size: 9px; }
+                            Text { text: "GPU"; color: #a0a4b4; font-size: 11px; }
+                            Text { text: "Нет данных"; color: #d3d5df; font-size: 20px; font-weight: 700; }
+                            Text { text: "Датчик ещё не подключён"; color: #777e91; font-size: 9px; }
                         }
                     }
                 }
+
+                HorizontalLayout {
+                    spacing: 12px;
+                    Rectangle {
+                        border-radius: 14px;
+                        background: #141722;
+                        border-width: 1px;
+                        border-color: #292d3d;
+                        VerticalLayout {
+                            padding: 17px;
+                            spacing: 11px;
+                            HorizontalLayout {
+                                Text { text: "БЫСТРЫЙ ЗАПУСК"; color: #b57af4; font-size: 9px; }
+                                Rectangle { background: transparent; }
+                                Text { text: "ПРИЛОЖЕНИЯ"; color: #777e91; font-size: 9px; }
+                            }
+                            Text { text: "Открывай нужное в один клик"; color: white; font-size: 17px; font-weight: 700; }
+                            HorizontalLayout {
+                                spacing: 8px;
+                                Button { text: "Steam"; clicked => { root.launch-steam(); } }
+                                Button { text: "Discord"; clicked => { root.launch-discord(); } }
+                                Button { text: "Yandex Music"; clicked => { root.open-music(); } }
+                            }
+                        }
+                    }
+                    Rectangle {
+                        width: 300px;
+                        border-radius: 14px;
+                        background: #141722;
+                        border-width: 1px;
+                        border-color: #292d3d;
+                        VerticalLayout {
+                            padding: 17px;
+                            spacing: 9px;
+                            Text { text: "ПОГОДА"; color: #b57af4; font-size: 9px; }
+                            Text { text: "Погода"; color: white; font-size: 17px; font-weight: 700; }
+                            Text { text: "Добавим получение погоды по выбранному городу."; color: #8d93a5; font-size: 10px; }
+                        }
+                    }
+                }
+
                 Rectangle {
-                    border-radius: 16px;
-                    background: #151c29;
+                    border-radius: 14px;
+                    background: #141722;
                     border-width: 1px;
-                    border-color: #303b50;
+                    border-color: #292d3d;
                     VerticalLayout {
-                        padding: 20px;
-                        spacing: 12px;
-                        Text { text: "БЫСТРЫЙ ЗАПУСК"; color: #b58ae8; font-size: 10px; }
-                        Text { text: "Твои приложения"; color: white; font-size: 19px; font-weight: 700; }
+                        padding: 17px;
+                        spacing: 9px;
                         HorizontalLayout {
-                            spacing: 10px;
-                            Button { text: "Запустить Steam"; clicked => { root.launch-steam(); } }
-                            Button { text: "Открыть Discord"; clicked => { root.launch-discord(); } }
-                            Button { text: "Yandex Music"; clicked => { root.open-music(); } }
+                            Text { text: "TUFF NEWS"; color: #b57af4; font-size: 9px; }
+                            Rectangle { background: transparent; }
+                            Text { text: "НОВОСТИ ПРОЕКТА"; color: #777e91; font-size: 9px; }
                         }
+                        Text { text: "Обновления TUFF Launcher"; color: white; font-size: 17px; font-weight: 700; }
+                        Text { text: "Здесь будут публиковаться реальные изменения, исправления и новые версии лаунчера."; color: #969bad; font-size: 11px; }
                     }
                 }
+
                 Rectangle {
-                    border-radius: 16px;
-                    background: #151c29;
+                    height: 62px;
+                    border-radius: 13px;
+                    background: #11141e;
                     border-width: 1px;
-                    border-color: #303b50;
-                    VerticalLayout {
-                        padding: 20px;
-                        spacing: 8px;
-                        Text { text: "TUFF / NEWS"; color: #b58ae8; font-size: 10px; }
-                        Text { text: "Новости проекта"; color: white; font-size: 19px; font-weight: 700; }
-                        Text { text: "Здесь будут обновления TUFF, журнал изменений и объявления разработчика."; color: #aab4c5; font-size: 12px; }
+                    border-color: #292d3d;
+                    HorizontalLayout {
+                        padding: 12px;
+                        spacing: 12px;
+                        alignment: center;
+                        Rectangle {
+                            width: 38px;
+                            height: 38px;
+                            border-radius: 9px;
+                            background: #282039;
+                            Text { text: "♫"; color: #c28aff; font-size: 23px; horizontal-alignment: center; vertical-alignment: center; }
+                        }
+                        VerticalLayout {
+                            spacing: 2px;
+                            Text { text: "Yandex Music"; color: white; font-size: 11px; font-weight: 700; }
+                            Text { text: "Открыть музыкальный сервис"; color: #858b9d; font-size: 9px; }
+                        }
+                        Rectangle { background: transparent; }
+                        Button { text: "Открыть"; clicked => { root.open-music(); } }
                     }
                 }
             }
