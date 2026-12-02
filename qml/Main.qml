@@ -101,30 +101,16 @@ ApplicationWindow {
             GradientStop { position: 1; color: "#05050b" }
         }
     }
-    Repeater {
-        model: 7
-        delegate: Rectangle {
-            width: 2
-            height: 400 + index * 38
-            radius: 2
-            rotation: 28 + index * 7
-            x: root.width * (0.08 + index * 0.14)
-            y: -130
-            opacity: 0.11
-            gradient: Gradient { GradientStop { position: 0; color: "transparent" } GradientStop { position: 0.5; color: "#a43bff" } GradientStop { position: 1; color: "transparent" } }
-        }
-    }
-
     RowLayout {
         anchors.fill: parent
-        anchors.margins: 18
-        spacing: 14
+        anchors.margins: 16
+        spacing: 12
 
         Rectangle {
-            Layout.preferredWidth: 228
+            Layout.preferredWidth: 214
             Layout.fillHeight: true
-            radius: 24
-            color: "#e90c0915"
+            radius: 20
+            color: "#ed0b0913"
             border.color: "#39244e"
             ColumnLayout {
                 anchors.fill: parent
@@ -149,8 +135,8 @@ ApplicationWindow {
                 NavButton { Layout.fillWidth: true; Layout.preferredHeight: 47; text: tr("Игровой центр", "Games"); glyph: "♧"; selected: page === "games"; onClicked: go("games") }
                 NavButton { Layout.fillWidth: true; Layout.preferredHeight: 47; text: tr("Музыка", "Music"); glyph: "♫"; selected: page === "music"; onClicked: go("music") }
                 NavButton { Layout.fillWidth: true; Layout.preferredHeight: 47; text: tr("Погода", "Weather"); glyph: "☁"; selected: page === "weather"; onClicked: go("weather") }
-                NavButton { Layout.fillWidth: true; Layout.preferredHeight: 47; text: tr("Карты", "Maps"); glyph: "⌖"; selected: page === "maps"; onClicked: go("maps") }
-                NavButton { Layout.fillWidth: true; Layout.preferredHeight: 47; text: tr("Новости TUFF", "TUFF News"); glyph: "▣"; selected: page === "news"; onClicked: go("news") }
+                NavButton { Layout.fillWidth: true; Layout.preferredHeight: 45; text: tr("Карты", "Maps"); glyph: "⌖"; selected: page === "maps"; onClicked: go("maps") }
+                NavButton { Layout.fillWidth: true; Layout.preferredHeight: 45; text: tr("Новости TUFF", "TUFF News"); glyph: "▣"; selected: page === "news"; onClicked: go("news") }
                 Item { Layout.fillHeight: true }
                 GlassCard {
                     Layout.fillWidth: true; Layout.preferredHeight: 105
@@ -196,95 +182,111 @@ ApplicationWindow {
                 Flickable {
                     clip: true
                     contentWidth: width
-                    contentHeight: homeColumn.implicitHeight
+                    contentHeight: dashboardColumn.implicitHeight
                     ScrollBar.vertical: ScrollBar { }
                     ColumnLayout {
-                        id: homeColumn
+                        id: dashboardColumn
                         width: parent.width
-                        spacing: 14
+                        spacing: 16
+
                         GlassCard {
-                            Layout.fillWidth: true; Layout.preferredHeight: 174
+                            Layout.fillWidth: true
+                            Layout.preferredHeight: 178
                             clip: true
-                            Rectangle { anchors.right: parent.right; anchors.top: parent.top; width: 440; height: parent.height; radius: 100; rotation: -12; color: "#38205e"; opacity: 0.55 }
-                            Text { id: homeFan; anchors.right: parent.right; anchors.rightMargin: 70; anchors.verticalCenter: parent.verticalCenter; text: "✥"; color: "#c184ff"; opacity: 0.55; font.pixelSize: 125; NumberAnimation on rotation { from: 0; to: 360; duration: 2200; loops: Animation.Infinite } }
+                            Rectangle {
+                                width: 360; height: 360; radius: 180
+                                anchors.right: parent.right; anchors.rightMargin: -80; anchors.verticalCenter: parent.verticalCenter
+                                color: "#54278a"; opacity: 0.22
+                            }
+                            Rectangle {
+                                width: 210; height: 210; radius: 105
+                                anchors.right: parent.right; anchors.rightMargin: 38; anchors.verticalCenter: parent.verticalCenter
+                                color: "#9b35ff"; opacity: 0.10
+                                border.color: "#9d5bd0"; border.width: 1
+                            }
                             Column {
-                                anchors.left: parent.left; anchors.leftMargin: 25; anchors.verticalCenter: parent.verticalCenter; spacing: 9
-                                Text { text: tr("ДОБРО ПОЖАЛОВАТЬ", "WELCOME BACK"); color: "#c48aff"; font.pixelSize: 10; font.bold: true; font.letterSpacing: 2 }
-                                Text { text: tr("В TUFF Launcher!", "TO TUFF Launcher!"); color: "white"; font.pixelSize: 30; font.bold: true }
-                                Text { text: tr("Твой игровой центр и панель управления ПК.", "Your gaming hub and PC control center."); color: "#b9a9c8"; font.pixelSize: 12 }
+                                anchors.left: parent.left; anchors.leftMargin: 28
+                                anchors.verticalCenter: parent.verticalCenter
+                                spacing: 10
+                                Text { text: tr("TUFF CONTROL CENTER  /  ОБЗОР", "TUFF CONTROL CENTER  /  OVERVIEW"); color: "#c48aff"; font.pixelSize: 9; font.bold: true }
+                                Text { text: tr("Всё под контролем.", "Everything under control."); color: "white"; font.pixelSize: 29; font.bold: true }
+                                Text { text: tr("Игры, система и нужные инструменты — в одном месте.", "Games, system status and your tools in one place."); color: "#b9a9c8"; font.pixelSize: 12 }
                             }
+                            Rectangle {
+                                anchors.right: parent.right; anchors.rightMargin: 30; anchors.verticalCenter: parent.verticalCenter
+                                width: 118; height: 118; radius: 28; rotation: 8
+                                color: "#2b1940"; border.color: "#8150aa"; border.width: 1
+                                Text { anchors.centerIn: parent; text: "T"; color: "#d4a7ff"; font.pixelSize: 64; font.bold: true }
+                            }
+                        }
+
+                        RowLayout {
+                            Layout.fillWidth: true
+                            Text { text: tr("СОСТОЯНИЕ СИСТЕМЫ", "SYSTEM OVERVIEW"); color: "#b994d8"; font.pixelSize: 10; font.bold: true }
+                            Item { Layout.fillWidth: true }
+                            Text { text: tr("Обновляется автоматически", "Updates automatically"); color: "#81748e"; font.pixelSize: 9 }
                         }
                         GridLayout {
                             Layout.fillWidth: true
-                            columns: width < 900 ? 2 : 4
+                            columns: width < 850 ? 2 : 3
                             columnSpacing: 12; rowSpacing: 12
-                            MetricCard { Layout.fillWidth: true; Layout.preferredHeight: 139; glyph: "▣"; label: "CPU"; value: systemInfo.cpuUsage + "%"; detail: tr("Загрузка процессора", "Processor load"); percent: systemInfo.cpuUsage }
-                            MetricCard { Layout.fillWidth: true; Layout.preferredHeight: 139; glyph: "▤"; label: "RAM"; value: systemInfo.memoryPercent + "%"; detail: systemInfo.memoryText; percent: systemInfo.memoryPercent }
-                            MetricCard { Layout.fillWidth: true; Layout.preferredHeight: 139; glyph: "◈"; label: "GPU"; value: systemInfo.gpuUsage; detail: tr("Загрузка видеокарты", "GPU utilization"); percent: 0 }
-                            MetricCard { Layout.fillWidth: true; Layout.preferredHeight: 139; glyph: "♨"; label: tr("ТЕМПЕРАТУРА", "TEMPERATURE"); value: systemInfo.cpuTemperature; detail: tr("Датчик CPU", "CPU sensor"); percent: 0 }
+                            MetricCard { Layout.fillWidth: true; Layout.preferredHeight: 128; glyph: "▣"; label: "CPU"; value: systemInfo.cpuUsage + "%"; detail: tr("Процессор", "Processor"); percent: systemInfo.cpuUsage }
+                            MetricCard { Layout.fillWidth: true; Layout.preferredHeight: 128; glyph: "▤"; label: "RAM"; value: systemInfo.memoryPercent + "%"; detail: systemInfo.memoryText; percent: systemInfo.memoryPercent }
+                            MetricCard { Layout.fillWidth: true; Layout.preferredHeight: 128; glyph: "◈"; label: "GPU"; value: systemInfo.gpuUsage; detail: tr("Видеокарта", "Graphics"); percent: 0 }
                         }
-                        GridLayout {
+
+                        RowLayout {
                             Layout.fillWidth: true
-                            columns: width < 900 ? 1 : 2
-                            columnSpacing: 14; rowSpacing: 14
+                            spacing: 14
                             GlassCard {
-                                Layout.fillWidth: true; Layout.preferredHeight: 205
+                                Layout.fillWidth: true; Layout.preferredWidth: 1; Layout.preferredHeight: 220
                                 Column {
-                                    anchors.fill: parent; anchors.margins: 18; spacing: 13
+                                    anchors.fill: parent; anchors.margins: 20; spacing: 14
                                     RowLayout {
-                                        Text { text: "♧"; color: "#bf75ff"; font.pixelSize: 23 }
-                                        Text { text: tr("Игровой центр", "Game center"); color: "white"; font.pixelSize: 16; font.bold: true }
+                                        Text { text: tr("БЫСТРЫЙ ДОСТУП", "QUICK ACCESS"); color: "#c48aff"; font.pixelSize: 9; font.bold: true }
                                         Item { Layout.fillWidth: true }
-                                        Text { text: tr("БЫСТРЫЙ ЗАПУСК", "QUICK LAUNCH"); color: "#a989c2"; font.pixelSize: 8 }
+                                        Text { text: "APPS"; color: "#756681"; font.pixelSize: 9 }
                                     }
+                                    Text { text: tr("Запускай нужное", "Launch your apps"); color: "white"; font.pixelSize: 20; font.bold: true }
                                     RowLayout {
-                                        width: parent.width
-                                        Repeater {
-                                            model: ["Steam","Discord","Roblox"]
-                                            delegate: AccentButton {
-                                                Layout.fillWidth: true; Layout.preferredHeight: 62
-                                                text: modelData
-                                                onClicked: if (modelData === "Steam") systemInfo.launchSteam(); else if (modelData === "Discord") systemInfo.launchDiscord()
-                                            }
-                                        }
+                                        Layout.fillWidth: true; spacing: 9
+                                        AccentButton { Layout.fillWidth: true; Layout.preferredHeight: 55; text: "Steam"; onClicked: systemInfo.launchSteam() }
+                                        AccentButton { Layout.fillWidth: true; Layout.preferredHeight: 55; text: "Discord"; onClicked: systemInfo.launchDiscord() }
                                     }
-                                    Text { text: tr("Ярлыки запуска Steam и Discord. Roblox можно добавить вручную позже.", "Steam and Discord launch shortcuts. Roblox can be added manually later."); color: "#94869f"; font.pixelSize: 10; wrapMode: Text.WordWrap }
+                                    Text { text: tr("Быстрый запуск приложений", "Quick app launch"); color: "#92849f"; font.pixelSize: 10 }
                                 }
                             }
                             GlassCard {
-                                Layout.fillWidth: true; Layout.preferredHeight: 205
+                                Layout.fillWidth: true; Layout.preferredWidth: 1; Layout.preferredHeight: 220
                                 Column {
-                                    anchors.fill: parent; anchors.margins: 18; spacing: 10
-                                    RowLayout { Text { text: "♫"; color: "#c37aff"; font.pixelSize: 23 } Text { text: tr("Музыка", "Music"); color: "white"; font.pixelSize: 16; font.bold: true }
-Item { Layout.fillWidth: true }
-Text { text: "YANDEX MUSIC"; color: "#a989c2"; font.pixelSize: 8 } }
-                                    Text { text: tr("Твой музыкальный центр", "Your music center"); color: "#e9def5"; font.pixelSize: 17; font.bold: true }
-                                    Text { text: tr("Воспроизведение будет встроено в TUFF. Внешний браузер не используется.", "Playback will be embedded in TUFF. No external browser."); color: "#a99bb5"; font.pixelSize: 11; wrapMode: Text.WordWrap }
-                                    AccentButton { text: tr("Открыть музыку", "Open music"); width: 150; height: 35; onClicked: go("music") }
+                                    anchors.fill: parent; anchors.margins: 20; spacing: 12
+                                    Text { text: tr("TUFF NEWS", "TUFF NEWS"); color: "#c48aff"; font.pixelSize: 9; font.bold: true }
+                                    Text { text: tr("Что нового в лаунчере", "What’s new in TUFF"); color: "white"; font.pixelSize: 20; font.bold: true }
+                                    Text { text: tr("Следи за обновлениями, заметками о версиях и планами разработки.", "Follow release notes, feature updates and development plans."); color: "#b9aec9"; font.pixelSize: 11; wrapMode: Text.WordWrap }
+                                    AccentButton { text: tr("Открыть новости", "View news"); width: 150; height: 36; onClicked: go("news") }
                                 }
                             }
-                            GlassCard {
-                                Layout.fillWidth: true; Layout.preferredHeight: 192
-                                Column {
-                                    anchors.fill: parent; anchors.margins: 18; spacing: 9
-                                    RowLayout { Text { text: "☁"; color: "#c37aff"; font.pixelSize: 23 } Text { text: tr("Погода", "Weather"); color: "white"; font.pixelSize: 16; font.bold: true }
-Item { Layout.fillWidth: true }
-Text { text: tr("ПРОГНОЗ", "FORECAST"); color: "#a989c2"; font.pixelSize: 8 } }
-                                    Text { text: tr("Добавь город для прогноза", "Add a city for forecast"); color: "#e9def5"; font.pixelSize: 16; font.bold: true }
-                                    Text { text: tr("Реальная погода и эффекты интерфейса будут зависеть от выбранного города.", "Live weather and interface effects will use your selected city."); color: "#a99bb5"; font.pixelSize: 11; wrapMode: Text.WordWrap }
-                                    AccentButton { text: tr("Настроить погоду", "Set up weather"); width: 160; height: 35; onClicked: go("weather") }
-                                }
-                            }
-                            GlassCard {
-                                Layout.fillWidth: true; Layout.preferredHeight: 192
-                                Column {
-                                    anchors.fill: parent; anchors.margins: 18; spacing: 9
-                                    RowLayout { Text { text: "⌖"; color: "#ff6da9"; font.pixelSize: 23 } Text { text: tr("Яндекс Карты", "Yandex Maps"); color: "white"; font.pixelSize: 16; font.bold: true }
-Item { Layout.fillWidth: true }
-Text { text: tr("МАРШРУТЫ", "ROUTES"); color: "#a989c2"; font.pixelSize: 8 } }
-                                    Text { text: tr("Планируй поездки внутри TUFF", "Plan trips inside TUFF"); color: "#e9def5"; font.pixelSize: 16; font.bold: true }
-                                    Text { text: tr("Поиск адреса, карта и построение маршрута будут отображаться в окне приложения.", "Address search, map and route planning will stay inside the app."); color: "#a99bb5"; font.pixelSize: 11; wrapMode: Text.WordWrap }
-                                    AccentButton { text: tr("Открыть карты", "Open maps"); width: 145; height: 35; onClicked: go("maps") }
+                        }
+
+                        RowLayout {
+                            Layout.fillWidth: true
+                            spacing: 12
+                            Repeater {
+                                model: [
+                                    {titleRu:"Мой ПК",titleEn:"My PC",subRu:"Мониторинг",subEn:"Monitoring",glyph:"▤",target:"pc"},
+                                    {titleRu:"Музыка",titleEn:"Music",subRu:"Yandex Music",subEn:"Yandex Music",glyph:"♫",target:"music"},
+                                    {titleRu:"Погода",titleEn:"Weather",subRu:"Прогноз",subEn:"Forecast",glyph:"☁",target:"weather"},
+                                    {titleRu:"Карты",titleEn:"Maps",subRu:"Поиск мест",subEn:"Find places",glyph:"⌖",target:"maps"}
+                                ]
+                                delegate: GlassCard {
+                                    Layout.fillWidth: true; Layout.preferredWidth: 1; Layout.preferredHeight: 104
+                                    Column {
+                                        anchors.fill: parent; anchors.margins: 13; spacing: 7
+                                        Text { text: modelData.glyph; color: "#c48aff"; font.pixelSize: 20 }
+                                        Text { text: root.english ? modelData.titleEn : modelData.titleRu; color: "white"; font.pixelSize: 12; font.bold: true }
+                                        Text { text: root.english ? modelData.subEn : modelData.subRu; color: "#8f819c"; font.pixelSize: 9 }
+                                    }
+                                    MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: go(modelData.target) }
                                 }
                             }
                         }
