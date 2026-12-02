@@ -150,6 +150,7 @@ ApplicationWindow {
                 NavButton { Layout.fillWidth: true; Layout.preferredHeight: 47; text: tr("Музыка", "Music"); glyph: "♫"; selected: page === "music"; onClicked: go("music") }
                 NavButton { Layout.fillWidth: true; Layout.preferredHeight: 47; text: tr("Погода", "Weather"); glyph: "☁"; selected: page === "weather"; onClicked: go("weather") }
                 NavButton { Layout.fillWidth: true; Layout.preferredHeight: 47; text: tr("Карты", "Maps"); glyph: "⌖"; selected: page === "maps"; onClicked: go("maps") }
+                NavButton { Layout.fillWidth: true; Layout.preferredHeight: 47; text: tr("Новости TUFF", "TUFF News"); glyph: "▣"; selected: page === "news"; onClicked: go("news") }
                 Item { Layout.fillHeight: true }
                 GlassCard {
                     Layout.fillWidth: true; Layout.preferredHeight: 105
@@ -179,7 +180,7 @@ ApplicationWindow {
                 Layout.preferredHeight: 54
                 Column {
                     spacing: 2
-                    Text { text: page === "home" ? tr("Главная панель", "Dashboard") : page === "pc" ? tr("Мой компьютер", "My PC") : page === "games" ? tr("Игровой центр", "Game center") : page === "music" ? tr("Музыкальный центр", "Music center") : page === "weather" ? tr("Погода", "Weather") : page === "maps" ? tr("Карты и маршруты", "Maps & routes") : tr("Настройки", "Settings"); color: "white"; font.pixelSize: 21; font.bold: true }
+                    Text { text: page === "home" ? tr("Главная панель", "Dashboard") : page === "pc" ? tr("Мой компьютер", "My PC") : page === "games" ? tr("Игровой центр", "Game center") : page === "music" ? tr("Музыкальный центр", "Music center") : page === "weather" ? tr("Погода", "Weather") : page === "maps" ? tr("Карты и маршруты", "Maps & routes") : page === "news" ? tr("Новости TUFF", "TUFF News") : tr("Настройки", "Settings"); color: "white"; font.pixelSize: 21; font.bold: true }
                     Text { text: tr("ТВОЁ ПРОСТРАНСТВО. ТВОИ ПРАВИЛА.", "YOUR SPACE. YOUR RULES."); color: "#917ba6"; font.pixelSize: 8; font.letterSpacing: 1.5 }
                 }
                 Item { Layout.fillWidth: true }
@@ -190,7 +191,7 @@ ApplicationWindow {
             StackLayout {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                currentIndex: ["home","pc","games","music","weather","maps","settings"].indexOf(page)
+                currentIndex: ["home","pc","games","music","weather","maps","news","settings"].indexOf(page)
 
                 Flickable {
                     clip: true
@@ -400,6 +401,40 @@ AccentButton { Layout.fillWidth: true; Layout.preferredHeight: 70; text: "Discor
                         }
                         GlassCard { Layout.fillWidth: true; Layout.fillHeight: true; clip: true
                             WebEngineView { id: mapView; anchors.fill: parent; url: "https://www.openstreetmap.org/" }
+                        }
+                    }
+                }
+                Flickable {
+                    clip: true; contentWidth: width; contentHeight: newsColumn.implicitHeight
+                    ScrollBar.vertical: ScrollBar { }
+                    ColumnLayout { id: newsColumn; width: parent.width; spacing: 13
+                        GlassCard { Layout.fillWidth: true; Layout.preferredHeight: 145; clip: true
+                            Rectangle { anchors.right: parent.right; anchors.top: parent.top; width: 300; height: parent.height; radius: 90; color: "#39205d"; opacity: 0.55 }
+                            Column { anchors.left: parent.left; anchors.leftMargin: 22; anchors.verticalCenter: parent.verticalCenter; spacing: 8
+                                Text { text: "TUFF / NEWS"; color: "#c48aff"; font.pixelSize: 10; font.bold: true; font.letterSpacing: 2 }
+                                Text { text: tr("Новости и обновления лаунчера", "Launcher news & updates"); color: "white"; font.pixelSize: 23; font.bold: true }
+                                Text { text: tr("Изменения проекта, новые возможности и планы разработки.", "Project updates, new features and development notes."); color: "#b9a9c8"; font.pixelSize: 11 }
+                            }
+                        }
+                        Text { text: tr("ПОСЛЕДНИЕ ОБНОВЛЕНИЯ", "LATEST UPDATES"); color: "#b994d8"; font.pixelSize: 9; font.bold: true; font.letterSpacing: 1.6 }
+                        Repeater {
+                            model: [
+                                {tagRu:"РАЗРАБОТКА",tagEn:"DEVELOPMENT",titleRu:"Обновление визуального стиля",titleEn:"Visual design update",bodyRu:"Приводим разделы TUFF к единому аккуратному стилю: тёмные панели, фиолетовые акценты и понятная навигация.",bodyEn:"Unifying TUFF sections with a clean dark interface, violet accents and clear navigation.",date:"TUFF 0.5.x"},
+                                {tagRu:"НОВЫЙ РАЗДЕЛ",tagEn:"NEW SECTION",titleRu:"Новости TUFF",titleEn:"TUFF News",bodyRu:"Теперь в лаунчере есть отдельное место для объявлений проекта, заметок о версиях и будущих улучшений.",bodyEn:"The launcher now has a dedicated place for project announcements, release notes and upcoming improvements.",date:"В ЭТОЙ ВЕРСИИ"},
+                                {tagRu:"В РАБОТЕ",tagEn:"IN PROGRESS",titleRu:"Дальнейшее развитие",titleEn:"What’s next",bodyRu:"Продолжаем улучшать стабильность, мониторинг системы и удобство встроенных разделов. Готовность функций будет отмечаться честно.",bodyEn:"We’re continuing to improve stability, system monitoring and built-in sections. Feature status will be communicated clearly.",date:"ПЛАНЫ ПРОЕКТА"}
+                            ]
+                            delegate: GlassCard {
+                                Layout.fillWidth: true; Layout.preferredHeight: 142
+                                Column { anchors.fill: parent; anchors.margins: 17; spacing: 8
+                                    RowLayout { width: parent.width
+                                        Text { text: root.english ? modelData.tagEn : modelData.tagRu; color: "#c48aff"; font.pixelSize: 9; font.bold: true; font.letterSpacing: 1 }
+                                        Item { Layout.fillWidth: true }
+                                        Text { text: modelData.date; color: "#83748f"; font.pixelSize: 9 }
+                                    }
+                                    Text { text: root.english ? modelData.titleEn : modelData.titleRu; color: "white"; font.pixelSize: 16; font.bold: true }
+                                    Text { text: root.english ? modelData.bodyEn : modelData.bodyRu; color: "#b9aec9"; font.pixelSize: 11; wrapMode: Text.WordWrap; width: parent.width }
+                                }
+                            }
                         }
                     }
                 }
