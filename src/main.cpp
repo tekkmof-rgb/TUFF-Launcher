@@ -1,74 +1,86 @@
-#include <QGuiApplication>
-#include <QQmlApplicationEngine>
-#include <QQmlContext>
-#include <QQuickStyle>
-#include <QStandardPaths>
-#include <QDir>
-#include <QFile>
-#include <QDateTime>
-#include <QTextStream>
-#include <QMutex>
-#include <QMutexLocker>
-#include <QtWebEngineQuick>
-#include "systeminfo.h"
+#include "main-window.h"
+#include <slint.h>
+#include <algorithm>
+#include <chrono>
+#include <string>
 
-static QFile g_logFile;
-static QMutex g_logMutex;
+#ifdef _WIN32
+#define NOMINMAX
+#include <windows.h>
+#include <shellapi.h>
+#endif
 
-static void tuffMessageHandler(QtMsgType type, const QMessageLogContext &context, const QString &message)
+#ifdef _WIN32
+namespace {
+void open_uri(const wchar_t *uri)
 {
-    QMutexLocker locker(&g_logMutex);
-    if (g_logFile.isOpen()) {
-        QTextStream out(&g_logFile);
-        const char *level = type == QtDebugMsg ? "DEBUG" :
-                            type == QtInfoMsg ? "INFO" :
-                            type == QtWarningMsg ? "WARNING" :
-                            type == QtCriticalMsg ? "CRITICAL" : "FATAL";
-        out << QDateTime::currentDateTime().toString(Qt::ISODateWithMs)
-            << " [" << level << "] " << message;
-        if (context.file) out << " (" << context.file << ":" << context.line << ")";
-        out << Qt::endl;
-        out.flush();
-    }
-    if (type == QtFatalMsg) abort();
+    ShellExecuteW(nullptr, L"open", uri, nullptr, nullptr, SW_SHOWNORMAL);
 }
 
-int main(int argc, char *argv[])
+struct SystemSnapshot {
+    FILETIME idle{}, kernel{}, user{};
+    bool initialized{false};
+};
+
+int cpu_usage(SystemSnapshot &previous)
 {
-    // WebEngine must initialize shared OpenGL contexts before QGuiApplication.
-    QCoreApplication::setAttribute(Qt::AA_ShareOpenGLContexts);
-    QtWebEngineQuick::initialize();
-    QGuiApplication app(argc, argv);
-    QGuiApplication::setApplicationName(QStringLiteral("TUFF Launcher"));
-    QGuiApplication::setOrganizationName(QStringLiteral("TUFF"));
-    QGuiApplication::setApplicationVersion(QStringLiteral("0.5.0"));
-
-    const QString logDir = QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation);
-    QDir().mkpath(logDir);
-    g_logFile.setFileName(logDir + QStringLiteral("/startup.log"));
-    g_logFile.open(QIODevice::WriteOnly | QIODevice::Append | QIODevice::Text);
-    qInstallMessageHandler(tuffMessageHandler);
-
-    qInfo() << "TUFF startup";
-    QQuickStyle::setStyle(QStringLiteral("Basic"));
-
-    SystemInfo systemInfo;
-    QQmlApplicationEngine engine;
-    engine.rootContext()->setContextProperty(QStringLiteral("systemInfo"), &systemInfo);
-    QObject::connect(&engine, &QQmlApplicationEngine::warnings, &app,
-                     [](const QList<QQmlError> &warnings) {
-        for (const auto &warning : warnings) qWarning().noquote() << warning.toString();
-    });
-    QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed,
-                     &app, [] {
-        qCritical() << "QML root object creation failed";
-        QCoreApplication::exit(EXIT_FAILURE);
-    }, Qt::QueuedConnection);
-    engine.loadFromModule("TUFF", "Main");
-    if (engine.rootObjects().isEmpty()) {
-        qCritical() << "No root QML objects after loadFromModule(TUFF, Main)";
-        return EXIT_FAILURE;
+    FILETIME idle{}, kernel{}, user{};
+    if (!GetSystemTimes(&idle, &kernel, &user)) return 0;
+    auto ticks = [](const FILETIME &v) {
+        return (static_cast<unsigned long long>(v.dwHighDateTime) << 32) | v.dwLowDateTime;
+    };
+    int result = 0;
+    if (previous.initialized) {
+        const auto total = (ticks(kernel) - ticks(previous.kernel)) +
+                           (ticks(user) - ticks(previous.user));
+        const auto idle_delta = ticks(idle) - ticks(previous.idle);
+        if (total) result = static_cast<int>(100.0 * (total - idle_delta) / total);
     }
-    qInfo() << "TUFF window created successfully";
-    return app.exec();
+    previous = {idle, kernel, user, true};
+    return (std::clamp)(result, 0, 100);
+}
+
+std::string memory_usage()
+{
+    MEMORYSTATUSEX status{};
+    status.dwLength = sizeof(status);
+    if (!GlobalMemoryStatusEx(&status)) return "—";
+    return std::to_string(status.dwMemoryLoad) + "%";
+}
+}
+#endif
+
+int main()
+{
+    auto window = MainWindow::create();
+
+#ifdef _WIN32
+    SystemSnapshot snapshot;
+    auto refresh = [window, &snapshot]() {
+        window->set_cpu_value(std::to_string(cpu_usage(snapshot)) + "%");
+        window->set_memory_value(memory_usage());
+    };
+    refresh();
+
+    slint::Timer refresh_timer;
+    refresh_timer.start(slint::TimerMode::Repeated, std::chrono::milliseconds(1500), refresh);
+
+    window->on_launch_steam([] { open_uri(L"steam://open/main"); });
+    window->on_launch_discord([] { open_uri(L"discord://"); });
+    window->on_open_music([] { open_uri(L"https://music.yandex.ru/"); });
+    window->on_open_settings([] { open_uri(L"ms-settings:"); });
+#else
+    window->set_cpu_value("Windows only");
+    window->set_memory_value("Windows only");
+    window->on_launch_steam([] {});
+    window->on_launch_discord([] {});
+    window->on_open_music([] {});
+    window->on_open_settings([] {});
+#endif
+
+    window->on_navigate([window](slint::SharedString page) {
+        window->set_current_page(page);
+    });
+
+    return window->run();
 }
