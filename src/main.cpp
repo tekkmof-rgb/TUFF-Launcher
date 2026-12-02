@@ -9,6 +9,7 @@
 #include <QTextStream>
 #include <QMutex>
 #include <QMutexLocker>
+#include <QtWebEngineQuick>
 #include "systeminfo.h"
 
 static QFile g_logFile;
@@ -34,6 +35,9 @@ static void tuffMessageHandler(QtMsgType type, const QMessageLogContext &context
 
 int main(int argc, char *argv[])
 {
+    // WebEngine must initialize shared OpenGL contexts before QGuiApplication.
+    QCoreApplication::setAttribute(Qt::AA_ShareOpenGLContexts);
+    QtWebEngineQuick::initialize();
     QGuiApplication app(argc, argv);
     QGuiApplication::setApplicationName(QStringLiteral("TUFF Launcher"));
     QGuiApplication::setOrganizationName(QStringLiteral("TUFF"));
