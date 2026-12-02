@@ -57,8 +57,8 @@ int main()
 #ifdef _WIN32
     SystemSnapshot snapshot;
     auto refresh = [window, &snapshot]() {
-        window->set_cpu_value(std::to_string(cpu_usage(snapshot)) + "%");
-        window->set_memory_value(memory_usage());
+        window->set_cpu_value(slint::SharedString(std::to_string(cpu_usage(snapshot)) + "%"));
+        window->set_memory_value(slint::SharedString(memory_usage()));
     };
     refresh();
 
