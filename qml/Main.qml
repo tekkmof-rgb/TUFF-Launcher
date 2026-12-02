@@ -6,13 +6,13 @@ import QtWebEngine
 
 ApplicationWindow {
     id: root
-    width: 1480
-    height: 940
-    minimumWidth: 1120
-    minimumHeight: 760
+    width: 1440
+    height: 900
+    minimumWidth: 1080
+    minimumHeight: 700
     visible: true
-    title: "TUFF CONTROL CENTER 0.5.0"
-    color: "#080711"
+    title: "TUFF CONTROL CENTER"
+    color: "#090B12"
 
     property string page: "home"
     property bool english: false
@@ -29,9 +29,9 @@ ApplicationWindow {
     function go(p) { page = p }
 
     component GlassCard: Rectangle {
-        radius: 22
-        color: "#c9151022"
-        border.color: "#49305f"
+        radius: 18
+        color: "#151923"
+        border.color: "#293142"
         border.width: 1
     }
     component AccentButton: Button {
@@ -46,9 +46,9 @@ ApplicationWindow {
             verticalAlignment: Text.AlignVCenter
         }
         background: Rectangle {
-            radius: 13
-            color: b.quiet ? "#281a38" : (b.down ? "#6d20b7" : b.hovered ? "#a54cff" : "#842de0")
-            border.color: b.quiet ? "#654486" : "#b66aff"
+            radius: 11
+            color: b.quiet ? "#202633" : (b.down ? "#6730a8" : b.hovered ? "#9b58df" : "#8244c5")
+            border.color: b.quiet ? "#394456" : "#a875df"
             Behavior on color { ColorAnimation { duration: 150 } }
         }
     }
@@ -64,8 +64,8 @@ ApplicationWindow {
         }
         background: Rectangle {
             radius: 15
-            color: nav.selected ? "#56209a" : nav.hovered ? "#24182f" : "transparent"
-            border.color: nav.selected ? "#a54cff" : "transparent"
+            color: nav.selected ? "#302044" : nav.hovered ? "#1c2230" : "transparent"
+            border.color: nav.selected ? "#8f58c9" : "transparent"
             Rectangle { width: 3; radius: 2; anchors.left: parent.left; anchors.top: parent.top; anchors.bottom: parent.bottom; color: "#d18aff"; visible: nav.selected }
         }
     }
@@ -81,14 +81,14 @@ ApplicationWindow {
             spacing: 7
             Row {
                 spacing: 10
-                Text { text: glyph; color: "#bd72ff"; font.pixelSize: 19 }
-                Text { text: label; color: "#b7a9ca"; font.pixelSize: 10; font.bold: true; font.letterSpacing: 1.2 }
+                Text { text: glyph; color: "#B58AE8"; font.pixelSize: 19 }
+                Text { text: label; color: "#b7a9ca"; font.pixelSize: 10; font.bold: true }
             }
             Text { text: value; color: "#ffffff"; font.pixelSize: 25; font.bold: true }
             Text { text: detail; color: "#998da9"; font.pixelSize: 10; elide: Text.ElideRight; width: parent.width }
             Rectangle {
-                width: parent.width; height: 5; radius: 3; color: "#34253f"
-                Rectangle { width: parent.width * Math.max(0, Math.min(100, percent)) / 100; height: parent.height; radius: 3; color: "#a33eff"; Behavior on width { NumberAnimation { duration: 450 } } }
+                width: parent.width; height: 5; radius: 3; color: "#293142"
+                Rectangle { width: parent.width * Math.max(0, Math.min(100, percent)) / 100; height: parent.height; radius: 3; color: "#9B63D8"; Behavior on width { NumberAnimation { duration: 450 } } }
             }
         }
     }
@@ -96,22 +96,22 @@ ApplicationWindow {
     Rectangle {
         anchors.fill: parent
         gradient: Gradient {
-            GradientStop { position: 0; color: "#10091d" }
-            GradientStop { position: 0.55; color: "#090713" }
-            GradientStop { position: 1; color: "#05050b" }
+            GradientStop { position: 0; color: "#111522" }
+            GradientStop { position: 0.55; color: "#0B0F18" }
+            GradientStop { position: 1; color: "#090B11" }
         }
     }
     RowLayout {
         anchors.fill: parent
-        anchors.margins: 16
-        spacing: 12
+        anchors.margins: 20
+        spacing: 18
 
         Rectangle {
-            Layout.preferredWidth: 214
+            Layout.preferredWidth: 226
             Layout.fillHeight: true
             radius: 20
-            color: "#ed0b0913"
-            border.color: "#39244e"
+            color: "#111620"
+            border.color: "#293142"
             ColumnLayout {
                 anchors.fill: parent
                 anchors.margins: 17
@@ -125,11 +125,11 @@ ApplicationWindow {
                     }
                     Column {
                         spacing: 2
-                        Text { text: "TUFF"; color: "white"; font.pixelSize: 23; font.bold: true; font.letterSpacing: 2 }
-                        Text { text: "LAUNCHER"; color: "#b58ae2"; font.pixelSize: 9; font.letterSpacing: 2 }
+                        Text { text: "TUFF"; color: "white"; font.pixelSize: 23; font.bold: true }
+                        Text { text: "LAUNCHER"; color: "#b58ae2"; font.pixelSize: 9 }
                     }
                 }
-                Text { text: tr("РАБОЧЕЕ ПРОСТРАНСТВО", "WORKSPACE"); color: "#776985"; font.pixelSize: 9; font.bold: true; font.letterSpacing: 1.6; Layout.bottomMargin: 7 }
+                Text { text: tr("РАБОЧЕЕ ПРОСТРАНСТВО", "WORKSPACE"); color: "#776985"; font.pixelSize: 9; font.bold: true; Layout.bottomMargin: 7 }
                 NavButton { Layout.fillWidth: true; Layout.preferredHeight: 47; text: tr("Главная", "Home"); glyph: "⌂"; selected: page === "home"; onClicked: go("home") }
                 NavButton { Layout.fillWidth: true; Layout.preferredHeight: 47; text: tr("Мой ПК", "My PC"); glyph: "▤"; selected: page === "pc"; onClicked: go("pc") }
                 NavButton { Layout.fillWidth: true; Layout.preferredHeight: 47; text: tr("Игровой центр", "Games"); glyph: "♧"; selected: page === "games"; onClicked: go("games") }
@@ -142,7 +142,7 @@ ApplicationWindow {
                     Layout.fillWidth: true; Layout.preferredHeight: 105
                     Column {
                         anchors.fill: parent; anchors.margins: 14; spacing: 7
-                        Text { text: tr("МОЙ ПК", "MY PC"); color: "#b994d8"; font.pixelSize: 9; font.bold: true; font.letterSpacing: 1.5 }
+                        Text { text: tr("МОЙ ПК", "MY PC"); color: "#b994d8"; font.pixelSize: 9; font.bold: true }
                         Text { text: systemInfo.processorName; color: "#eee7f7"; font.pixelSize: 10; wrapMode: Text.WordWrap; maximumLineCount: 2 }
                         Text { text: "Windows 10 / 11  •  x64"; color: "#8d829b"; font.pixelSize: 9 }
                     }
@@ -167,7 +167,7 @@ ApplicationWindow {
                 Column {
                     spacing: 2
                     Text { text: page === "home" ? tr("Главная панель", "Dashboard") : page === "pc" ? tr("Мой компьютер", "My PC") : page === "games" ? tr("Игровой центр", "Game center") : page === "music" ? tr("Музыкальный центр", "Music center") : page === "weather" ? tr("Погода", "Weather") : page === "maps" ? tr("Карты и маршруты", "Maps & routes") : page === "news" ? tr("Новости TUFF", "TUFF News") : tr("Настройки", "Settings"); color: "white"; font.pixelSize: 21; font.bold: true }
-                    Text { text: tr("ТВОЁ ПРОСТРАНСТВО. ТВОИ ПРАВИЛА.", "YOUR SPACE. YOUR RULES."); color: "#917ba6"; font.pixelSize: 8; font.letterSpacing: 1.5 }
+                    Text { text: tr("ТВОЁ ПРОСТРАНСТВО. ТВОИ ПРАВИЛА.", "YOUR SPACE. YOUR RULES."); color: "#917ba6"; font.pixelSize: 8 }
                 }
                 Item { Layout.fillWidth: true }
                 Text { text: Qt.formatTime(new Date(), "hh:mm"); color: "#ffffff"; font.pixelSize: 22; font.bold: true }
@@ -191,7 +191,7 @@ ApplicationWindow {
 
                         GlassCard {
                             Layout.fillWidth: true
-                            Layout.preferredHeight: 178
+                            Layout.preferredHeight: 190
                             clip: true
                             Rectangle {
                                 width: 360; height: 360; radius: 180
@@ -208,13 +208,13 @@ ApplicationWindow {
                                 anchors.left: parent.left; anchors.leftMargin: 28
                                 anchors.verticalCenter: parent.verticalCenter
                                 spacing: 10
-                                Text { text: tr("TUFF CONTROL CENTER  /  ОБЗОР", "TUFF CONTROL CENTER  /  OVERVIEW"); color: "#c48aff"; font.pixelSize: 9; font.bold: true }
+                                Text { text: tr("TUFF CONTROL CENTER  /  ОБЗОР", "TUFF CONTROL CENTER  /  OVERVIEW"); color: "#B58AE8"; font.pixelSize: 9; font.bold: true }
                                 Text { text: tr("Всё под контролем.", "Everything under control."); color: "white"; font.pixelSize: 29; font.bold: true }
                                 Text { text: tr("Игры, система и нужные инструменты — в одном месте.", "Games, system status and your tools in one place."); color: "#b9a9c8"; font.pixelSize: 12 }
                             }
                             Rectangle {
                                 anchors.right: parent.right; anchors.rightMargin: 30; anchors.verticalCenter: parent.verticalCenter
-                                width: 118; height: 118; radius: 28; rotation: 8
+                                width: 104; height: 104; radius: 26; rotation: 0
                                 color: "#2b1940"; border.color: "#8150aa"; border.width: 1
                                 Text { anchors.centerIn: parent; text: "T"; color: "#d4a7ff"; font.pixelSize: 64; font.bold: true }
                             }
@@ -298,7 +298,7 @@ ApplicationWindow {
                         ColumnLayout { id: pcColumn; width: parent.width; spacing: 13
                             GlassCard { Layout.fillWidth: true; Layout.preferredHeight: 115
                                 Column { anchors.fill: parent; anchors.margins: 18; spacing: 8
-                                    Text { text: tr("ИНФОРМАЦИЯ ОБ УСТРОЙСТВЕ", "DEVICE INFORMATION"); color: "#c48aff"; font.pixelSize: 9; font.bold: true; font.letterSpacing: 1.5 }
+                                    Text { text: tr("ИНФОРМАЦИЯ ОБ УСТРОЙСТВЕ", "DEVICE INFORMATION"); color: "#c48aff"; font.pixelSize: 9; font.bold: true }
                                     Text { text: systemInfo.processorName; color: "white"; font.pixelSize: 18; font.bold: true; wrapMode: Text.WordWrap }
                                     Text { text: "Windows 10 / 11 · x64"; color: "#8d829b"; font.pixelSize: 10 }
                                 }
@@ -330,7 +330,7 @@ AccentButton { Layout.fillWidth: true; Layout.preferredHeight: 70; text: "Discor
                         GlassCard { Layout.fillWidth: true; Layout.preferredHeight: 72
                             RowLayout { anchors.fill: parent; anchors.margins: 18
                                 Column { spacing: 4
-                                    Text { text: "YANDEX MUSIC"; color: "#c48aff"; font.pixelSize: 10; font.bold: true; font.letterSpacing: 2 }
+                                    Text { text: "YANDEX MUSIC"; color: "#c48aff"; font.pixelSize: 10; font.bold: true }
                                     Text { text: tr("Встроенный музыкальный сервис", "Embedded music service"); color: "white"; font.pixelSize: 17; font.bold: true }
                                 }
                                 Item { Layout.fillWidth: true }
@@ -357,7 +357,7 @@ AccentButton { Layout.fillWidth: true; Layout.preferredHeight: 70; text: "Discor
                         GlassCard { Layout.fillWidth: true; Layout.preferredHeight: 205
                             RowLayout { anchors.fill: parent; anchors.margins: 22
                                 Column { Layout.fillWidth: true; spacing: 8
-                                    Text { text: systemInfo.weatherCity || tr("ТВОЙ ГОРОД", "YOUR CITY"); color: "#c48aff"; font.pixelSize: 10; font.bold: true; font.letterSpacing: 1.5 }
+                                    Text { text: systemInfo.weatherCity || tr("ТВОЙ ГОРОД", "YOUR CITY"); color: "#c48aff"; font.pixelSize: 10; font.bold: true }
                                     Text { text: systemInfo.weatherTemperature; color: "white"; font.pixelSize: 58; font.bold: true }
                                     Text { text: systemInfo.weatherDescription; color: "#e9def5"; font.pixelSize: 16; font.bold: true }
                                     Text { text: systemInfo.weatherHighLow; color: "#a99bb5"; font.pixelSize: 11 }
@@ -372,7 +372,7 @@ AccentButton { Layout.fillWidth: true; Layout.preferredHeight: 70; text: "Discor
                         }
                         GlassCard { Layout.fillWidth: true; Layout.preferredHeight: 150
                             Column { anchors.fill: parent; anchors.margins: 16; spacing: 10
-                                Text { text: tr("ПРОГНОЗ НА 5 ДНЕЙ", "5-DAY FORECAST"); color: "#c48aff"; font.pixelSize: 9; font.bold: true; font.letterSpacing: 1.5 }
+                                Text { text: tr("ПРОГНОЗ НА 5 ДНЕЙ", "5-DAY FORECAST"); color: "#c48aff"; font.pixelSize: 9; font.bold: true }
                                 RowLayout { width: parent.width; spacing: 6
                                     Repeater { model: systemInfo.weatherForecast
                                         delegate: GlassCard { Layout.fillWidth: true; Layout.preferredHeight: 82
@@ -413,12 +413,12 @@ AccentButton { Layout.fillWidth: true; Layout.preferredHeight: 70; text: "Discor
                         GlassCard { Layout.fillWidth: true; Layout.preferredHeight: 145; clip: true
                             Rectangle { anchors.right: parent.right; anchors.top: parent.top; width: 300; height: parent.height; radius: 90; color: "#39205d"; opacity: 0.55 }
                             Column { anchors.left: parent.left; anchors.leftMargin: 22; anchors.verticalCenter: parent.verticalCenter; spacing: 8
-                                Text { text: "TUFF / NEWS"; color: "#c48aff"; font.pixelSize: 10; font.bold: true; font.letterSpacing: 2 }
+                                Text { text: "TUFF / NEWS"; color: "#c48aff"; font.pixelSize: 10; font.bold: true }
                                 Text { text: tr("Новости и обновления лаунчера", "Launcher news & updates"); color: "white"; font.pixelSize: 23; font.bold: true }
                                 Text { text: tr("Изменения проекта, новые возможности и планы разработки.", "Project updates, new features and development notes."); color: "#b9a9c8"; font.pixelSize: 11 }
                             }
                         }
-                        Text { text: tr("ПОСЛЕДНИЕ ОБНОВЛЕНИЯ", "LATEST UPDATES"); color: "#b994d8"; font.pixelSize: 9; font.bold: true; font.letterSpacing: 1.6 }
+                        Text { text: tr("ПОСЛЕДНИЕ ОБНОВЛЕНИЯ", "LATEST UPDATES"); color: "#b994d8"; font.pixelSize: 9; font.bold: true }
                         Repeater {
                             model: [
                                 {tagRu:"РАЗРАБОТКА",tagEn:"DEVELOPMENT",titleRu:"Обновление визуального стиля",titleEn:"Visual design update",bodyRu:"Приводим разделы TUFF к единому аккуратному стилю: тёмные панели, фиолетовые акценты и понятная навигация.",bodyEn:"Unifying TUFF sections with a clean dark interface, violet accents and clear navigation.",date:"TUFF 0.5.x"},
@@ -429,7 +429,7 @@ AccentButton { Layout.fillWidth: true; Layout.preferredHeight: 70; text: "Discor
                                 Layout.fillWidth: true; Layout.preferredHeight: 142
                                 Column { anchors.fill: parent; anchors.margins: 17; spacing: 8
                                     RowLayout { width: parent.width
-                                        Text { text: root.english ? modelData.tagEn : modelData.tagRu; color: "#c48aff"; font.pixelSize: 9; font.bold: true; font.letterSpacing: 1 }
+                                        Text { text: root.english ? modelData.tagEn : modelData.tagRu; color: "#c48aff"; font.pixelSize: 9; font.bold: true }
                                         Item { Layout.fillWidth: true }
                                         Text { text: modelData.date; color: "#83748f"; font.pixelSize: 9 }
                                     }
@@ -444,7 +444,7 @@ AccentButton { Layout.fillWidth: true; Layout.preferredHeight: 70; text: "Discor
                     ColumnLayout { anchors.fill: parent; spacing: 14
                         GlassCard { Layout.fillWidth: true; Layout.preferredHeight: 220
                             Column { anchors.fill: parent; anchors.margins: 24; spacing: 15
-                                Text { text: tr("ПЕРСОНАЛИЗАЦИЯ", "PERSONALIZATION"); color: "#c48aff"; font.pixelSize: 10; font.bold: true; font.letterSpacing: 2 }
+                                Text { text: tr("ПЕРСОНАЛИЗАЦИЯ", "PERSONALIZATION"); color: "#c48aff"; font.pixelSize: 10; font.bold: true }
                                 RowLayout { Text { text: tr("Язык интерфейса", "Interface language"); color: "white"; font.pixelSize: 14 }
 Item { Layout.fillWidth: true }
 AccentButton { text: "RU / EN"; onClicked: english = !english } }
@@ -485,7 +485,7 @@ AccentButton { text: islandExpanded ? tr("Свернуть", "Collapse") : tr("�
                 Rectangle { width: 32; height: 32; radius: 10; color: "#6f24b8"; Text { anchors.centerIn: parent; text: "♛"; color: "white"; font.pixelSize: 21 } }
                 Column {
                     spacing: 2
-                    Text { text: "TUFF"; color: "white"; font.pixelSize: 11; font.bold: true; font.letterSpacing: 1 }
+                    Text { text: "TUFF"; color: "white"; font.pixelSize: 11; font.bold: true }
                     Text { text: root.islandExpanded ? root.tr("Музыка и погода", "Music & weather") : root.tr("Готов к работе", "Ready"); color: "#b8a6c9"; font.pixelSize: 9 }
                 }
                 Item { Layout.fillWidth: true }
