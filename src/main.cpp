@@ -108,6 +108,51 @@ static void drawHands2D(int w,int h) {
         DrawLineEx({w*0.588f-off,h*0.884f},{w*0.569f-off,h*0.901f},1.7f,crease);
     }
 }
+static void drawMapOverlay(const Camera3D& camera, float yaw, const std::vector<ResourceNode>& nodes, int screenW, int screenH) {
+    const int panel=540, mapSize=492;
+    const int x=(screenW-panel)/2, y=(screenH-panel)/2;
+    const int mx=x+(panel-mapSize)/2, my=y+34;
+    const float range=160.0f;
+    const float scale=(float)mapSize/(range*2.0f);
+    DrawRectangle(0,0,screenW,screenH,{0,0,0,145});
+    DrawRectangle(x,y,panel,panel,{14,20,24,245});
+    DrawRectangleLines(x,y,panel,panel,{116,143,128,255});
+    DrawText("WORLD MAP",x+22,y+12,22,RAYWHITE);
+    DrawText("M  CLOSE",x+panel-112,y+17,13,{180,196,185,255});
+    DrawRectangle(mx,my,mapSize,mapSize,{48,66,52,255});
+    // Square world grid, one line every 20 metres.
+    for(int i=-8;i<=8;i++) {
+        int gx=mx+mapSize/2+(int)(i*20.0f*scale);
+        int gy=my+mapSize/2+(int)(i*20.0f*scale);
+        DrawLine(gx,my,gx,my+mapSize,{91,112,83,170});
+        DrawLine(mx,gy,mx+mapSize,gy,{91,112,83,170});
+    }
+    DrawRectangleLines(mx,my,mapSize,mapSize,{150,166,135,255});
+    // Resource deposits are plotted relative to the player.
+    for(const auto& n:nodes) if(n.alive && n.type>0) {
+        float dx=n.pos.x-camera.position.x;
+        float dz=n.pos.z-camera.position.z;
+        if(fabsf(dx)>range || fabsf(dz)>range) continue;
+        int px=mx+mapSize/2+(int)(dx*scale);
+        int py=my+mapSize/2-(int)(dz*scale);
+        Color c=n.type==1?Color{175,181,185,255}:n.type==2?Color{190,119,70,255}:Color{225,194,70,255};
+        DrawCircle(px,py,4.0f,c);
+    }
+    // Player marker points in the direction the camera faces.
+    Vector2 center={(float)(mx+mapSize/2),(float)(my+mapSize/2)};
+    Vector2 tip={center.x+sinf(yaw)*13.0f,center.y-cosf(yaw)*13.0f};
+    Vector2 left={center.x+sinf(yaw+2.55f)*9.0f,center.y-cosf(yaw+2.55f)*9.0f};
+    Vector2 right={center.x+sinf(yaw-2.55f)*9.0f,center.y-cosf(yaw-2.55f)*9.0f};
+    DrawTriangle(tip,left,right,{100,220,150,255});
+    DrawCircleLines((int)center.x,(int)center.y,11,{235,245,235,255});
+    DrawText("N",mx+mapSize/2-5,my+7,14,RAYWHITE);
+    DrawText("STONE",x+22,y+panel-23,12,{190,197,203,255});
+    DrawCircle(x+90,y+panel-17,4,{175,181,185,255});
+    DrawText("METAL",x+112,y+panel-23,12,{205,151,108,255});
+    DrawCircle(x+175,y+panel-17,4,{190,119,70,255});
+    DrawText("SULFUR",x+198,y+panel-23,12,{225,194,70,255});
+    DrawText("YOU",x+panel-62,y+panel-23,12,{100,220,150,255});
+}
 static Texture2D makeGroundTexture() {
     Image noise=GenImagePerlinNoise(512,512,0,0,5.5f);
     Image tex=GenImageColor(512,512,{70,83,54,255});
@@ -144,7 +189,7 @@ int main() {
     camera.position={0,4.0f,10.0f}; camera.target={0,4.0f,9.0f};
     camera.up={0,1,0}; camera.fovy=76.0f; camera.projection=CAMERA_PERSPECTIVE;
     float yaw=PI,pitch=-0.08f,verticalVelocity=0;
-    bool grounded=false;
+    bool grounded=false;\n    bool mapOpen=false;
     int wood=0,stone=0,metal=0,sulfur=0;
     std::vector<ResourceNode> nodes;
     std::vector<Structure> structures;
@@ -158,7 +203,7 @@ int main() {
 
     while(!WindowShouldClose()) {
         float dt=std::min(GetFrameTime(),0.033f);
-        if(IsKeyPressed(KEY_ESCAPE)) { if(IsCursorHidden()) EnableCursor(); else DisableCursor(); }
+        if(IsKeyPressed(KEY_ESCAPE)) { if(IsCursorHidden()) EnableCursor(); else DisableCursor(); }\n        if(IsKeyPressed(KEY_M)) mapOpen=!mapOpen;
         if(IsCursorHidden()) {
             Vector2 md=GetMouseDelta(); yaw-=md.x*0.0024f; pitch=Clamp(pitch-md.y*0.0024f,-1.42f,1.42f);
         }
@@ -263,7 +308,7 @@ int main() {
         DrawText("B foundation  |  F door  |  L lock mode  |  ESC cursor",30,screenH-39,15,LIGHTGRAY);
         DrawLine(screenW/2-9,screenH/2,screenW/2+9,screenH/2,WHITE);
         DrawLine(screenW/2,screenH/2-9,screenW/2,screenH/2+9,WHITE);
-        DrawFPS(screenW-90,18);
+        DrawFPS(screenW-90,18);\n        if(mapOpen) drawMapOverlay(camera,yaw,nodes,screenW,screenH);
         EndDrawing();
     }
     UnloadModel(terrainModel);
