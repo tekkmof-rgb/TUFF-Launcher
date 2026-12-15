@@ -54,27 +54,58 @@ static Color nodeColor(int t) {
     return {214,185,69,255};
 }
 static void drawTree(Vector3 p,float scale) {
-    DrawCylinder({p.x,p.y+1.35f*scale,p.z},0.22f*scale,0.15f*scale,2.7f*scale,8,{91,65,43,255});
-    DrawCylinder({p.x,p.y+2.35f*scale,p.z},0.0f,1.35f*scale,2.5f*scale,9,{42,91,51,255});
-    DrawCylinder({p.x,p.y+3.35f*scale,p.z},0.0f,0.98f*scale,1.9f*scale,9,{49,107,58,255});
-    DrawCylinder({p.x,p.y+4.05f*scale,p.z},0.0f,0.62f*scale,1.25f*scale,9,{57,119,63,255});
+    // raylib DrawCylinder starts at its position and grows upward.
+    // Keep the trunk base exactly on the sampled terrain height.
+    float h=2.65f*scale;
+    DrawCylinder({p.x,p.y,p.z},0.23f*scale,0.16f*scale,h,10,{83,57,38,255});
+    // Bark grooves and sunlit ridges give the trunk visible surface detail.
+    for(int k=0;k<7;k++) {
+        float a=(float)k*PI/3.5f;
+        float x=p.x+cosf(a)*0.205f*scale;
+        float z=p.z+sinf(a)*0.205f*scale;
+        DrawCylinder({x,p.y+0.12f*scale,z},0.012f*scale,0.008f*scale,h*0.88f,5,
+                     (k%2)?Color{111,76,48,255}:Color{61,43,31,255});
+    }
+    // Layered, irregular foliage instead of a single smooth floating cone.
+    DrawCylinder({p.x,p.y+h*0.55f,p.z},0.0f,1.22f*scale,2.35f*scale,10,{35,78,43,255});
+    DrawCylinder({p.x,p.y+h*0.92f,p.z},0.0f,0.91f*scale,1.95f*scale,10,{43,94,49,255});
+    DrawCylinder({p.x,p.y+h*1.22f,p.z},0.0f,0.59f*scale,1.42f*scale,10,{55,108,57,255});
+    for(int k=0;k<9;k++) {
+        float a=(float)k*2.39996f;
+        float y=p.y+(2.0f+0.19f*(float)(k%4))*scale;
+        Vector3 leaf={p.x+cosf(a)*0.72f*scale,y,p.z+sinf(a)*0.72f*scale};
+        DrawSphere(leaf,0.52f*scale,(k%3==0)?Color{48,99,49,255}:Color{39,86,43,255});
+    }
 }
 static void drawHands2D(int w,int h) {
-    // Camera-locked viewmodel overlay: no world-space drift when looking around.
-    const Color sleeve={43,50,45,255}, sleeveHi={72,80,69,255};
-    const Color skin={180,127,94,255}, skinHi={207,155,119,255}, crease={125,82,61,255};
-    DrawTriangle({w*0.24f,(float)h},{w*0.395f,h*0.77f},{w*0.48f,h*0.92f},sleeve);
-    DrawTriangle({w*0.76f,(float)h},{w*0.605f,h*0.77f},{w*0.52f,h*0.92f},sleeve);
-    DrawTriangle({w*0.29f,(float)h},{w*0.405f,h*0.80f},{w*0.465f,h*0.92f},sleeveHi);
-    DrawTriangle({w*0.71f,(float)h},{w*0.595f,h*0.80f},{w*0.535f,h*0.92f},sleeveHi);
-    DrawEllipse((int)(w*0.445f),(int)(h*0.91f),(int)(w*0.052f),(int)(h*0.045f),skin);
-    DrawEllipse((int)(w*0.555f),(int)(h*0.91f),(int)(w*0.052f),(int)(h*0.045f),skin);
-    DrawEllipse((int)(w*0.445f),(int)(h*0.895f),(int)(w*0.039f),(int)(h*0.027f),skinHi);
-    DrawEllipse((int)(w*0.555f),(int)(h*0.895f),(int)(w*0.039f),(int)(h*0.027f),skinHi);
-    for(int i=0;i<3;i++) {
+    // Camera-locked first-person sleeves and hands, with layered fabric/skin shading.
+    const Color cloth={31,39,36,255}, clothMid={55,65,56,255}, clothLight={83,91,73,255};
+    const Color skin={157,105,76,255}, skinMid={184,128,94,255}, skinLight={211,157,119,255};
+    const Color seam={24,30,28,255}, crease={125,78,57,255};
+    DrawTriangle({w*0.17f,(float)h},{w*0.365f,h*0.73f},{w*0.465f,h*0.94f},cloth);
+    DrawTriangle({w*0.83f,(float)h},{w*0.635f,h*0.73f},{w*0.535f,h*0.94f},cloth);
+    DrawTriangle({w*0.205f,(float)h},{w*0.372f,h*0.755f},{w*0.447f,h*0.94f},clothMid);
+    DrawTriangle({w*0.795f,(float)h},{w*0.628f,h*0.755f},{w*0.553f,h*0.94f},clothMid);
+    DrawLineEx({w*0.345f,h*0.82f},{w*0.435f,h*0.96f},3.0f,seam);
+    DrawLineEx({w*0.655f,h*0.82f},{w*0.565f,h*0.96f},3.0f,seam);
+    for(int i=0;i<8;i++) {
+        float t=(float)i/8.0f;
+        DrawLineEx({w*(0.30f+t*0.12f),h*(0.88f+t*0.06f)},
+                   {w*(0.32f+t*0.12f),h*(0.90f+t*0.06f)},1.4f,clothLight);
+        DrawLineEx({w*(0.70f-t*0.12f),h*(0.88f+t*0.06f)},
+                   {w*(0.68f-t*0.12f),h*(0.90f+t*0.06f)},1.4f,clothLight);
+    }
+    // Cuffs and palms are larger and sit naturally at the sleeve ends.
+    DrawEllipse((int)(w*0.444f),(int)(h*0.905f),(int)(w*0.055f),(int)(h*0.043f),seam);
+    DrawEllipse((int)(w*0.556f),(int)(h*0.905f),(int)(w*0.055f),(int)(h*0.043f),seam);
+    DrawEllipse((int)(w*0.444f),(int)(h*0.884f),(int)(w*0.049f),(int)(h*0.045f),skin);
+    DrawEllipse((int)(w*0.556f),(int)(h*0.884f),(int)(w*0.049f),(int)(h*0.045f),skin);
+    DrawEllipse((int)(w*0.435f),(int)(h*0.868f),(int)(w*0.033f),(int)(h*0.022f),skinLight);
+    DrawEllipse((int)(w*0.565f),(int)(h*0.868f),(int)(w*0.033f),(int)(h*0.022f),skinLight);
+    for(int i=0;i<4;i++) {
         float off=(float)i*7.0f;
-        DrawLineEx({w*0.416f+off,h*0.91f},{w*0.432f+off,h*0.925f},2.0f,crease);
-        DrawLineEx({w*0.568f-off,h*0.91f},{w*0.552f-off,h*0.925f},2.0f,crease);
+        DrawLineEx({w*0.412f+off,h*0.884f},{w*0.431f+off,h*0.901f},1.7f,crease);
+        DrawLineEx({w*0.588f-off,h*0.884f},{w*0.569f-off,h*0.901f},1.7f,crease);
     }
 }
 static Texture2D makeGroundTexture() {
