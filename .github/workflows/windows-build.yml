@@ -15,6 +15,6 @@ jobs:
       - name: Upload executable
         uses: actions/upload-artifact@v4
         with:
-          name: OldRust-Windows-x64
-          path: build/Release/OldRust.exe
+          name: Stonewake-Windows-x64
+          path: build/Release/Stonewake.exe
           if-no-files-found: error
