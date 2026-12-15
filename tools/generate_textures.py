@@ -11,19 +11,26 @@ random.seed(24051)
 def make_texture(name, base, palette, style):
     im = Image.new("RGB", (SIZE, SIZE))
     px = im.load()
-    # Multi-scale deterministic noise creates usable, non-flat surface maps.
+    # Keep sample coordinates below the final grid index so x0+1/y0+1
+    # always remain inside the interpolation grids, including the last pixel.
     coarse = [[random.random() for _ in range(129)] for _ in range(129)]
     mid = [[random.random() for _ in range(513)] for _ in range(513)]
     for y in range(SIZE):
-        cy, my = y * 128 / (SIZE - 1), y * 512 / (SIZE - 1)
+        cy, my = y * 128 / SIZE, y * 512 / SIZE
         y0, yf = int(cy), cy % 1
         m0, mf = int(my), my % 1
         for x in range(SIZE):
-            cx, mx = x * 128 / (SIZE - 1), x * 512 / (SIZE - 1)
+            cx, mx = x * 128 / SIZE, x * 512 / SIZE
             x0, xf = int(cx), cx % 1
             n0, nf = int(mx), mx % 1
-            a = coarse[y0][x0] * (1-xf) * (1-yf) + coarse[y0][x0+1] * xf * (1-yf) + coarse[y0+1][x0] * (1-xf) * yf + coarse[y0+1][x0+1] * xf * yf
-            b = mid[m0][n0] * (1-mf) * (1-nf) + mid[m0][n0+1] * (1-mf) * nf + mid[m0+1][n0] * mf * (1-nf) + mid[m0+1][n0+1] * mf * nf
+            a = (coarse[y0][x0] * (1-xf) * (1-yf)
+                 + coarse[y0][x0+1] * xf * (1-yf)
+                 + coarse[y0+1][x0] * (1-xf) * yf
+                 + coarse[y0+1][x0+1] * xf * yf)
+            b = (mid[m0][n0] * (1-mf) * (1-nf)
+                 + mid[m0][n0+1] * (1-mf) * nf
+                 + mid[m0+1][n0] * mf * (1-nf)
+                 + mid[m0+1][n0+1] * mf * nf)
             grain = random.random()
             if style == "bark":
                 grain = 0.62 * grain + 0.38 * (0.5 + 0.5 * math.sin(x * 0.075 + math.sin(y * 0.012) * 3.0))
