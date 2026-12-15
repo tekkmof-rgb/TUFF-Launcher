@@ -129,7 +129,7 @@ static Texture2D makeGroundTexture() {
 }
 int main() {
     const int screenW=1440,screenH=900;
-    SetConfigFlags(FLAG_MSAA_4X_HINT);
+    // Disable 4x MSAA: expensive on entry-level GPUs; use normal antialiasing from the driver if desired.
     InitWindow(screenW,screenH,"STONEWAKE | Survival");
     SetTargetFPS(120);
     DisableCursor();
@@ -214,13 +214,29 @@ int main() {
         BeginMode3D(camera);
         DrawModel(terrainModel,{0,0,0},1.0f,WHITE);
         DrawPlane({0,-1.5f,0},{1000,1000},{59,103,133,255});
+        // Distance culling + level of detail: avoid submitting thousands of tiny
+        // draw calls for trees that are far away or outside useful gameplay range.
         for(const auto &n:nodes) if(n.alive) {
-            if(n.type==0) drawTree(n.pos,0.82f+(float)((int)(n.pos.x*13)%5)*0.035f);
-            else {
-                Color c=nodeColor(n.type);
-                DrawSphere({n.pos.x,n.pos.y+0.45f,n.pos.z},0.66f,c);
-                DrawSphere({n.pos.x+0.34f,n.pos.y+0.32f,n.pos.z-0.18f},0.39f,ColorLerp(c,BLACK,0.22f));
-                DrawSphere({n.pos.x-0.25f,n.pos.y+0.28f,n.pos.z+0.2f},0.31f,ColorLerp(c,WHITE,0.12f));
+            float dx=n.pos.x-camera.position.x, dz=n.pos.z-camera.position.z;
+            float d2=dx*dx+dz*dz;
+            if(d2>14400.0f) continue; // 120 m render distance
+            if(n.type==0) {
+                float scale=0.82f+(float)(abs((int)(n.pos.x*13))%5)*0.035f;
+                if(d2<1600.0f) {
+                    drawTree(n.pos,scale); // full detail within 40 m
+                } else {
+                    // Cheap silhouette for distant trees: only two primitives.
+                    float h=2.65f*scale;
+                    DrawCylinder({n.pos.x,n.pos.y,n.pos.z},0.20f*scale,0.15f*scale,h,6,{83,57,38,255});
+                    DrawCylinder({n.pos.x,n.pos.y+h*0.75f,n.pos.z},0.0f,0.95f*scale,2.7f*scale,6,{42,88,46,255});
+                }
+            } else {
+                Color nc=nodeColor(n.type);
+                DrawSphere({n.pos.x,n.pos.y+0.45f,n.pos.z},0.66f,nc);
+                if(d2<2500.0f) {
+                    DrawSphere({n.pos.x+0.34f,n.pos.y+0.32f,n.pos.z-0.18f},0.39f,ColorLerp(nc,BLACK,0.22f));
+                    DrawSphere({n.pos.x-0.25f,n.pos.y+0.28f,n.pos.z+0.2f},0.31f,ColorLerp(nc,WHITE,0.12f));
+                }
             }
         }
         for(const auto &s:structures) {
