@@ -12,9 +12,17 @@ jobs:
         run: cmake -S . -B build -A x64
       - name: Build
         run: cmake --build build --config Release --parallel
-      - name: Upload executable
+      - name: Prepare high-resolution texture pack
+        shell: pwsh
+        run: |
+          python -m pip install --upgrade pip pillow
+          python tools/generate_textures.py
+      - name: Upload Windows build and content
         uses: actions/upload-artifact@v4
         with:
           name: Stonewake-Windows-x64
-          path: build/Release/Stonewake.exe
+          path: |
+            build/Release/Stonewake.exe
+            build/Stonewake_Data/Textures/
           if-no-files-found: error
+          compression-level: 1
