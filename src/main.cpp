@@ -21,7 +21,7 @@ static Color resourceColor(int k) {
 int main() {
     const int sw=1440, sh=900;
     SetConfigFlags(FLAG_MSAA_4X_HINT);
-    InitWindow(sw,sh,"OLDRUST | Survival Sandbox");
+    InitWindow(sw,sh,"STONEWAKE | Survival Sandbox");
     SetTargetFPS(120);
     DisableCursor();
     Camera3D cam{};
@@ -115,7 +115,7 @@ int main() {
         }
         EndMode3D();
         DrawRectangle(22,20,390,116,{12,17,22,205});
-        DrawText("OLDRUST  |  SURVIVAL SANDBOX",38,34,20,RAYWHITE);
+        DrawText("STONEWAKE  |  SURVIVAL SANDBOX",38,34,20,RAYWHITE);
         DrawText(TextFormat("WOOD %d   STONE %d   METAL %d   SULFUR %d",wood,stone,metal,sulfur),38,69,17,{224,231,222,255});
         DrawText("WASD move  |  Mouse look  |  SPACE jump  |  E gather / door",24,sh-58,17,RAYWHITE);
         DrawText("B foundation  |  F door  |  L cycle lock  |  ESC cursor",24,sh-32,17,RAYWHITE);
