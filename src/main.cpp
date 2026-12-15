@@ -189,7 +189,8 @@ int main() {
     camera.position={0,4.0f,10.0f}; camera.target={0,4.0f,9.0f};
     camera.up={0,1,0}; camera.fovy=76.0f; camera.projection=CAMERA_PERSPECTIVE;
     float yaw=PI,pitch=-0.08f,verticalVelocity=0;
-    bool grounded=false;\n    bool mapOpen=false;
+    bool grounded=false;
+    bool mapOpen=false;
     int wood=0,stone=0,metal=0,sulfur=0;
     std::vector<ResourceNode> nodes;
     std::vector<Structure> structures;
@@ -203,7 +204,8 @@ int main() {
 
     while(!WindowShouldClose()) {
         float dt=std::min(GetFrameTime(),0.033f);
-        if(IsKeyPressed(KEY_ESCAPE)) { if(IsCursorHidden()) EnableCursor(); else DisableCursor(); }\n        if(IsKeyPressed(KEY_M)) mapOpen=!mapOpen;
+        if(IsKeyPressed(KEY_ESCAPE)) { if(IsCursorHidden()) EnableCursor(); else DisableCursor(); }
+        if(IsKeyPressed(KEY_M)) mapOpen=!mapOpen;
         if(IsCursorHidden()) {
             Vector2 md=GetMouseDelta(); yaw-=md.x*0.0024f; pitch=Clamp(pitch-md.y*0.0024f,-1.42f,1.42f);
         }
@@ -308,7 +310,8 @@ int main() {
         DrawText("B foundation  |  F door  |  L lock mode  |  ESC cursor",30,screenH-39,15,LIGHTGRAY);
         DrawLine(screenW/2-9,screenH/2,screenW/2+9,screenH/2,WHITE);
         DrawLine(screenW/2,screenH/2-9,screenW/2,screenH/2+9,WHITE);
-        DrawFPS(screenW-90,18);\n        if(mapOpen) drawMapOverlay(camera,yaw,nodes,screenW,screenH);
+        DrawFPS(screenW-90,18);
+        if(mapOpen) drawMapOverlay(camera,yaw,nodes,screenW,screenH);
         EndDrawing();
     }
     UnloadModel(terrainModel);
