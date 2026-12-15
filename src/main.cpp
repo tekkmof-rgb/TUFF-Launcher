@@ -77,6 +77,19 @@ static void drawTree(Vector3 p,float scale) {
         DrawSphere(leaf,0.52f*scale,(k%3==0)?Color{48,99,49,255}:Color{39,86,43,255});
     }
 }
+static void drawOreNode(const ResourceNode& n) {
+    // Faceted, readable ore deposits instead of placeholder smooth spheres.
+    Color base=nodeColor(n.type);
+    DrawSphereEx({n.pos.x,n.pos.y+0.48f,n.pos.z},0.72f,5,7,base);
+    DrawSphereEx({n.pos.x+0.34f,n.pos.y+0.34f,n.pos.z-0.18f},0.43f,4,6,ColorLerp(base,BLACK,0.22f));
+    DrawSphereEx({n.pos.x-0.28f,n.pos.y+0.27f,n.pos.z+0.22f},0.34f,4,6,ColorLerp(base,WHITE,0.10f));
+    Color vein=n.type==1?Color{190,198,202,255}:n.type==2?Color{205,139,92,255}:Color{244,211,91,255};
+    for(int k=0;k<5;k++) {
+        float a=(float)k*1.2566f;
+        Vector3 p={n.pos.x+cosf(a)*0.43f,n.pos.y+0.57f+(k%2)*0.12f,n.pos.z+sinf(a)*0.43f};
+        DrawSphereEx(p,0.075f,3,5,vein);
+    }
+}
 static void drawHands2D(int w,int h) {
     // Camera-locked first-person sleeves and hands, with layered fabric/skin shading.
     const Color cloth={31,39,36,255}, clothMid={55,65,56,255}, clothLight={83,91,73,255};
@@ -336,12 +349,7 @@ int main() {
                     DrawCylinder({n.pos.x,n.pos.y+h*0.75f,n.pos.z},0.0f,0.95f*scale,2.7f*scale,6,{42,88,46,255});
                 }
             } else {
-                Color nc=nodeColor(n.type);
-                DrawSphere({n.pos.x,n.pos.y+0.45f,n.pos.z},0.66f,nc);
-                if(d2<2500.0f) {
-                    DrawSphere({n.pos.x+0.34f,n.pos.y+0.32f,n.pos.z-0.18f},0.39f,ColorLerp(nc,BLACK,0.22f));
-                    DrawSphere({n.pos.x-0.25f,n.pos.y+0.28f,n.pos.z+0.2f},0.31f,ColorLerp(nc,WHITE,0.12f));
-                }
+                drawOreNode(n);
             }
         }
         const Vector3 warehouse={-85,heightAt(-85,-95),-95};
@@ -377,6 +385,30 @@ int main() {
         }
         EndMode3D();
         drawHands2D(screenW,screenH);
+
+        // Context-sensitive interaction hint: show only the nearest usable object.
+        const char* actionHint=null;
+        float hintDistance=4.0f;
+        for(const auto& c:loot) if(!c.opened) {
+            float d=Vector3Distance(camera.position,c.pos);
+            if(d<hintDistance) { hintDistance=d; actionHint="E  OPEN SUPPLY CRATE"; }
+        }
+        for(const auto& n:nodes) if(n.alive) {
+            float d=Vector3Distance(camera.position,n.pos);
+            if(d<hintDistance) {
+                hintDistance=d;
+                actionHint=n.type==0?"E  GATHER WOOD":n.type==1?"E  MINE STONE":n.type==2?"E  MINE METAL":"E  MINE SULFUR";
+            }
+        }
+        for(const auto& st:structures) if(st.door) {
+            float d=Vector3Distance(camera.position,st.pos);
+            if(d<hintDistance) { hintDistance=d; actionHint=st.lock==0?"E  OPEN / CLOSE DOOR":"DOOR LOCKED"; }
+        }
+        if(actionHint) {
+            int tw=MeasureText(actionHint,18);
+            DrawRectangle(screenW/2-tw/2-18,screenH-128,tw+36,34,{13,20,25,220});
+            DrawText(actionHint,screenW/2-tw/2,screenH-120,18,RAYWHITE);
+        }
 
         DrawRectangle(18,18,520,104,{13,20,25,218});
         DrawText("STONEWAKE",34,29,25,RAYWHITE);
