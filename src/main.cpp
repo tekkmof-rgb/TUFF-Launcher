@@ -59,16 +59,42 @@ static void drawTree(Vector3 p,float scale) {
     DrawCylinder({p.x,p.y+3.35f*scale,p.z},0.0f,0.98f*scale,1.9f*scale,9,{49,107,58,255});
     DrawCylinder({p.x,p.y+4.05f*scale,p.z},0.0f,0.62f*scale,1.25f*scale,9,{57,119,63,255});
 }
-static void drawHands(Camera3D &cam,Vector3 forward,Vector3 right) {
-    Vector3 base=cam.position;
-    Vector3 left=Vector3Add(Vector3Add(base,Vector3Scale(forward,0.72f)),Vector3Add(Vector3Scale(right,-0.36f),Vector3{0,-0.48f,0}));
-    Vector3 rightArm=Vector3Add(Vector3Add(base,Vector3Scale(forward,0.72f)),Vector3Add(Vector3Scale(right,0.36f),Vector3{0,-0.48f,0}));
-    DrawCubeV(left,{0.22f,0.24f,0.72f},{133,91,65,255});
-    DrawCubeV(rightArm,{0.22f,0.24f,0.72f},{133,91,65,255});
-    Vector3 lh=Vector3Add(left,Vector3Add(Vector3Scale(forward,0.30f),Vector3{0,0.08f,0}));
-    Vector3 rh=Vector3Add(rightArm,Vector3Add(Vector3Scale(forward,0.30f),Vector3{0,0.08f,0}));
-    DrawSphere(lh,0.14f,{190,139,105,255});
-    DrawSphere(rh,0.14f,{190,139,105,255});
+static void drawHands2D(int w,int h) {
+    // Camera-locked viewmodel overlay: no world-space drift when looking around.
+    const Color sleeve={43,50,45,255}, sleeveHi={72,80,69,255};
+    const Color skin={180,127,94,255}, skinHi={207,155,119,255}, crease={125,82,61,255};
+    DrawTriangle({w*0.24f,(float)h},{w*0.395f,h*0.77f},{w*0.48f,h*0.92f},sleeve);
+    DrawTriangle({w*0.76f,(float)h},{w*0.605f,h*0.77f},{w*0.52f,h*0.92f},sleeve);
+    DrawTriangle({w*0.29f,(float)h},{w*0.405f,h*0.80f},{w*0.465f,h*0.92f},sleeveHi);
+    DrawTriangle({w*0.71f,(float)h},{w*0.595f,h*0.80f},{w*0.535f,h*0.92f},sleeveHi);
+    DrawEllipse((int)(w*0.445f),(int)(h*0.91f),(int)(w*0.052f),(int)(h*0.045f),skin);
+    DrawEllipse((int)(w*0.555f),(int)(h*0.91f),(int)(w*0.052f),(int)(h*0.045f),skin);
+    DrawEllipse((int)(w*0.445f),(int)(h*0.895f),(int)(w*0.039f),(int)(h*0.027f),skinHi);
+    DrawEllipse((int)(w*0.555f),(int)(h*0.895f),(int)(w*0.039f),(int)(h*0.027f),skinHi);
+    for(int i=0;i<3;i++) {
+        float off=(float)i*7.0f;
+        DrawLineEx({w*0.416f+off,h*0.91f},{w*0.432f+off,h*0.925f},2.0f,crease);
+        DrawLineEx({w*0.568f-off,h*0.91f},{w*0.552f-off,h*0.925f},2.0f,crease);
+    }
+}
+static Texture2D makeGroundTexture() {
+    Image noise=GenImagePerlinNoise(512,512,0,0,5.5f);
+    Image tex=GenImageColor(512,512,{70,83,54,255});
+    for(int y=0;y<512;y++) for(int x=0;x<512;x++) {
+        Color n=GetImageColor(noise,x,y);
+        float v=(float)n.r/255.0f;
+        float fine=(float)((x*17+y*31+(x*y)%97)%23)/23.0f;
+        float k=0.72f+v*0.48f+fine*0.12f;
+        Color c={(unsigned char)Clamp(68*k,0,255),(unsigned char)Clamp(91*k,0,255),(unsigned char)Clamp(48*k,0,255),255};
+        if(v<0.24f) c=ColorLerp(c,{77,67,48,255},0.42f);
+        if(v>0.78f) c=ColorLerp(c,{105,111,75,255},0.35f);
+        ImageDrawPixel(&tex,x,y,c);
+    }
+    UnloadImage(noise);
+    Texture2D result=LoadTextureFromImage(tex);
+    SetTextureWrap(result,TEXTURE_WRAP_REPEAT);
+    UnloadImage(tex);
+    return result;
 }
 int main() {
     const int screenW=1440,screenH=900;
@@ -80,7 +106,9 @@ int main() {
 
     Mesh terrainMesh=makeTerrain(181,720.0f);
     Model terrainModel=LoadModelFromMesh(terrainMesh);
-    terrainModel.materials[0].maps[MATERIAL_MAP_DIFFUSE].color={83,119,75,255};
+    Texture2D groundTexture=makeGroundTexture();
+    terrainModel.materials[0].maps[MATERIAL_MAP_DIFFUSE].texture=groundTexture;
+    terrainModel.materials[0].maps[MATERIAL_MAP_DIFFUSE].color=WHITE;
     Camera3D camera{};
     camera.position={0,4.0f,10.0f}; camera.target={0,4.0f,9.0f};
     camera.up={0,1,0}; camera.fovy=76.0f; camera.projection=CAMERA_PERSPECTIVE;
@@ -176,8 +204,8 @@ int main() {
                 DrawSphere({s.pos.x+0.58f,s.pos.y+1.0f,s.pos.z+0.23f},0.075f,GOLD);
             }
         }
-        drawHands(camera,forward,right);
         EndMode3D();
+        drawHands2D(screenW,screenH);
 
         DrawRectangle(18,18,520,104,{13,20,25,218});
         DrawText("STONEWAKE",34,29,25,RAYWHITE);
@@ -192,6 +220,7 @@ int main() {
         EndDrawing();
     }
     UnloadModel(terrainModel);
+    UnloadTexture(groundTexture);
     CloseWindow();
     return 0;
 }
