@@ -108,6 +108,52 @@ static void drawHands2D(int w,int h) {
         DrawLineEx({w*0.588f-off,h*0.884f},{w*0.569f-off,h*0.901f},1.7f,crease);
     }
 }
+
+struct LootContainer { Vector3 pos; bool opened=false; int kind=0; };
+static void drawCrate(Vector3 p, bool opened) {
+    Color wood={112,75,43,255}, edge={65,48,34,255};
+    DrawCube({p.x,p.y+0.38f,p.z},1.15f,0.76f,0.9f,wood);
+    DrawCubeWires({p.x,p.y+0.38f,p.z},1.15f,0.76f,0.9f,edge);
+    for(int i=-1;i<=1;i++) DrawCube({p.x+i*0.34f,p.y+0.39f,p.z-0.46f},0.055f,0.72f,0.035f,{151,111,67,255});
+    if(opened) DrawCube({p.x,p.y+0.82f,p.z+0.12f},1.18f,0.12f,0.92f,{83,61,39,255});
+    else DrawCube({p.x,p.y+0.79f,p.z},1.18f,0.12f,0.94f,{137,94,52,255});
+}
+static void drawBarrel(Vector3 p, Color c) {
+    DrawCylinder({p.x,p.y,p.z},0.38f,0.38f,1.05f,12,c);
+    DrawCylinderWires({p.x,p.y,p.z},0.38f,0.38f,1.05f,12,{48,52,49,255});
+    for(float y: {0.22f,0.72f}) DrawCylinder({p.x,p.y+y,p.z},0.395f,0.395f,0.055f,12,{64,69,66,255});
+}
+static void drawWarehouse(Vector3 p) {
+    DrawCube({p.x,p.y+2.2f,p.z},15.0f,4.4f,10.0f,{111,119,111,255});
+    DrawCube({p.x,p.y+4.55f,p.z},15.8f,0.35f,10.8f,{65,75,70,255});
+    DrawCube({p.x,p.y+2.0f,p.z-5.08f},5.2f,3.8f,0.12f,{55,65,61,255});
+    DrawCube({p.x-3.1f,p.y+2.0f,p.z-5.16f},0.12f,4.0f,0.18f,{174,179,164,255});
+    DrawCube({p.x+3.1f,p.y+2.0f,p.z-5.16f},0.12f,4.0f,0.18f,{174,179,164,255});
+    DrawCube({p.x,p.y+4.1f,p.z-5.16f},6.3f,0.12f,0.18f,{174,179,164,255});
+    DrawCube({p.x-7.58f,p.y+2.2f,p.z},0.25f,4.4f,10.0f,{55,65,61,255});
+    DrawCube({p.x+7.58f,p.y+2.2f,p.z},0.25f,4.4f,10.0f,{55,65,61,255});
+}
+static void drawGasStation(Vector3 p) {
+    DrawCube({p.x,p.y+1.6f,p.z},9.0f,3.2f,7.0f,{176,166,135,255});
+    DrawCube({p.x,p.y+3.35f,p.z},9.5f,0.28f,7.5f,{79,87,82,255});
+    DrawCube({p.x,p.y+1.5f,p.z-3.56f},3.0f,2.4f,0.10f,{54,67,65,255});
+    DrawCube({p.x-5.2f,p.y+2.0f,p.z+1.0f},0.5f,4.0f,0.5f,{190,190,177,255});
+    DrawCube({p.x-5.2f,p.y+4.1f,p.z+1.0f},4.0f,0.25f,4.0f,{190,190,177,255});
+    DrawCube({p.x-5.2f,p.y+2.8f,p.z+1.0f},3.4f,0.18f,3.4f,{180,52,43,255});
+    DrawCube({p.x-5.2f,p.y+1.3f,p.z+1.0f},0.65f,1.4f,0.65f,{76,83,82,255});
+}
+static void drawPort(Vector3 p) {
+    DrawCube({p.x,p.y+0.22f,p.z},22.0f,0.44f,14.0f,{103,91,72,255});
+    for(int i=0;i<4;i++) {
+        float x=p.x-7.0f+i*4.6f;
+        DrawCube({x,p.y+1.8f,p.z-3.5f},3.7f,3.2f,3.2f,(i%2)?Color{104,119,116,255}:Color{139,104,72,255});
+        DrawCubeWires({x,p.y+1.8f,p.z-3.5f},3.7f,3.2f,3.2f,{48,57,55,255});
+    }
+    DrawCube({p.x+8.0f,p.y+3.5f,p.z+2.0f},0.35f,7.0f,0.35f,{66,72,69,255});
+    DrawCube({p.x+5.0f,p.y+6.9f,p.z+2.0f},6.3f,0.28f,0.28f,{66,72,69,255});
+    DrawCube({p.x+7.5f,p.y+5.0f,p.z+2.0f},0.25f,3.8f,0.25f,{66,72,69,255});
+}
+
 static void drawMapOverlay(const Camera3D& camera, float yaw, const std::vector<ResourceNode>& nodes, int screenW, int screenH) {
     const int panel=540, mapSize=492;
     const int x=(screenW-panel)/2, y=(screenH-panel)/2;
@@ -194,6 +240,7 @@ int main() {
     int wood=0,stone=0,metal=0,sulfur=0;
     std::vector<ResourceNode> nodes;
     std::vector<Structure> structures;
+    std::vector<LootContainer> loot={{{-85,heightAt(-85,-95),-95},false,0},{{-91,heightAt(-91,-92),-92},false,1},{{112,heightAt(112,74),74},false,0},{{108,heightAt(108,79),79},false,1},{{-145,heightAt(-145,132),132},false,0},{{-139,heightAt(-139,128),128},false,1},{{-80,heightAt(-80,-90),-90},false,0},{{116,heightAt(116,72),72},false,0},{{-142,heightAt(-142,130),130},false,0}};
     std::srand(7319);
     for(int i=0;i<230;i++) {
         float x=(float)(std::rand()%640-320),z=(float)(std::rand()%640-320);
@@ -238,6 +285,17 @@ int main() {
             if(it->door&&Vector3Distance(it->pos,camera.position)<5.0f) { it->lock=(it->lock+1)%3; break; }
         if(IsKeyPressed(KEY_E)) {
             bool used=false;
+            int lootBest=-1; float lootDistance=3.6f;
+            for(int i=0;i<(int)loot.size();i++) if(!loot[i].opened) {
+                float d=Vector3Distance(camera.position,loot[i].pos);
+                if(d<lootDistance) { lootDistance=d; lootBest=i; }
+            }
+            if(lootBest>=0) {
+                loot[lootBest].opened=true;
+                if(loot[lootBest].kind==0) { wood+=45; stone+=25; }
+                else { metal+=18; sulfur+=12; }
+                used=true;
+            }
             for(auto &s:structures) if(s.door&&Vector3Distance(s.pos,camera.position)<4.0f) {
                 if(s.lock==0) s.open=!s.open;
                 used=true; break;
@@ -286,6 +344,25 @@ int main() {
                 }
             }
         }
+        const Vector3 warehouse={-85,heightAt(-85,-95),-95};
+        const Vector3 station={112,heightAt(112,74),74};
+        const Vector3 port={-145,heightAt(-145,132),132};
+        if(Vector3Distance(camera.position,warehouse)<190.0f) {
+            drawWarehouse(warehouse);
+            for(const auto &c:loot) if(Vector3Distance(c.pos,warehouse)<18.0f) drawCrate(c.pos,c.opened);
+            drawBarrel({-91,heightAt(-91,-99),-99},{92,101,96,255});
+            drawBarrel({-78,heightAt(-78,-99),-99},{92,101,96,255});
+        }
+        if(Vector3Distance(camera.position,station)<190.0f) {
+            drawGasStation(station);
+            for(const auto &c:loot) if(Vector3Distance(c.pos,station)<18.0f) drawCrate(c.pos,c.opened);
+            drawBarrel({119,heightAt(119,78),78},{153,54,43,255});
+        }
+        if(Vector3Distance(camera.position,port)<210.0f) {
+            drawPort(port);
+            for(const auto &c:loot) if(Vector3Distance(c.pos,port)<18.0f) drawCrate(c.pos,c.opened);
+            drawBarrel({-137,heightAt(-137,140),140},{92,101,96,255});
+        }
         for(const auto &s:structures) {
             if(!s.door) {
                 DrawCube({s.pos.x,s.pos.y,s.pos.z},4.0f,0.34f,4.0f,{139,106,70,255});
@@ -306,7 +383,7 @@ int main() {
         DrawText("SURVIVAL  /  FIELD TEST",190,36,14,{179,199,184,255});
         DrawText(TextFormat("WOOD %d   STONE %d   METAL %d   SULFUR %d",wood,stone,metal,sulfur),34,75,17,RAYWHITE);
         DrawRectangle(18,screenH-76,600,58,{13,20,25,190});
-        DrawText("WASD move  |  SHIFT run  |  SPACE jump  |  E gather / door",30,screenH-65,15,RAYWHITE);
+        DrawText("WASD move  |  SHIFT run  |  SPACE jump  |  E gather / loot / door",30,screenH-65,15,RAYWHITE);
         DrawText("B foundation  |  F door  |  L lock mode  |  ESC cursor",30,screenH-39,15,LIGHTGRAY);
         DrawLine(screenW/2-9,screenH/2,screenW/2+9,screenH/2,WHITE);
         DrawLine(screenW/2,screenH/2-9,screenW/2,screenH/2+9,WHITE);
