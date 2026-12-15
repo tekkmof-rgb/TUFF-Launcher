@@ -1,6 +1,6 @@
-# OldRust — survival prototype
+# Stonewake — survival sandbox
 
-An original Rust-inspired survival sandbox prototype built with C++17 and raylib. It does not use Unity and does not include copied Rust assets.
+Stonewake is an original first-person survival sandbox prototype built with C++17 and raylib. It uses its own name and does not include copied assets from other games.
 
 ## Current vertical slice
 - Procedural rolling island terrain, water, sky and simple vegetation.
@@ -18,7 +18,7 @@ cmake -S . -B build -A x64
 cmake --build build --config Release
 ```
 
-Run `build/Release/OldRust.exe` (or the configuration's output path).
+Run `build/Release/Stonewake.exe` (or the configuration's output path).
 
 ## Controls
 - WASD: move
